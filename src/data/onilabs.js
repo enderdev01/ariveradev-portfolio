@@ -117,6 +117,24 @@ export const procesop = [
 
 const proyectosBaseSinGenerar = [
   {
+    id: 23,
+    nombre: "Santa lee tu carta",
+    nuevo: true,
+    imagen: "/portfolio/santa-lee-tu-carta.png",
+    url: "https://santaleetucarta.lat/",
+    descripcion: "Los niños escriben su carta a Santa y reciben gratis una película donde Santa la abre, la lee y los saluda por su nombre.",
+    stack: ["IA generativa", "Video", "Donaciones"],
+  },
+  {
+    id: 22,
+    nombre: "Gardencode",
+    nuevo: true,
+    imagen: "/portfolio/gardencode.png",
+    url: "https://gardencode.vercel.app/",
+    descripcion: "Jardín botánico digital: eliges una flor, le dedicas una canción y guardas tu mensaje en un enlace que cobra vida al abrirlo.",
+    stack: ["Arte generativo", "Audio", "ES / EN"],
+  },
+  {
     id: 20,
     nombre: "Agent Notch",
     nuevo: true,

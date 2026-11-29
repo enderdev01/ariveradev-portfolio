@@ -7,8 +7,7 @@ import Reveal from "./Reveal";
 export default function FeaturedProjects() {
   const proyectosDestacados = proyectosReales
     .filter((proyecto) => proyecto.estado !== "proximamente" && !proyecto.sinSoporte)
-    .slice(0, 3);
-  const proyectosMoviles = proyectosDestacados.slice(0, 2);
+    .slice(0, 4);
 
   return (
     <section id="proyectos" className="w-full bg-background py-16 sm:py-20 lg:py-16">
@@ -33,7 +32,7 @@ export default function FeaturedProjects() {
         </div>
 
         <Reveal className="sm:hidden space-y-5">
-          {proyectosMoviles.map((proyecto) => (
+          {proyectosDestacados.map((proyecto) => (
             <a
               key={proyecto.id}
               href={proyecto.url}
@@ -65,27 +64,19 @@ export default function FeaturedProjects() {
         </Reveal>
 
         {/* Grid */}
-        {/* Lead project gets the large slot; the rest stack beside it. */}
-        <div className="hidden sm:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-8 lg:gap-6">
+        <div className="hidden sm:grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-6">
           {proyectosDestacados.map((proyecto, i) => (
             <Reveal
               key={proyecto.id}
               delay={i * 110}
-              className={`bg-white rounded-2xl border border-border overflow-hidden flex flex-col hover-lift ${
-                i === 0 ? "md:col-span-2 lg:row-span-2" : ""
-              }`}
+              className="bg-white rounded-2xl border border-border overflow-hidden flex flex-col hover-lift"
               style={{ boxShadow: "0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03)" }}
             >
               {/* Image */}
-              <div
-                className={`relative w-full overflow-hidden bg-surface border-b border-border ${
-                  i === 0
-                    ? "aspect-[4/3] md:aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[18rem]"
-                    : "aspect-[4/3] lg:aspect-video"
-                }`}
-              >
+              <div className="relative w-full overflow-hidden bg-surface border-b border-border aspect-[4/3] lg:aspect-video">
                 <ProjectVisual
                   proyecto={proyecto}
+                  sizes="(max-width: 767px) 100vw, (max-width: 1280px) 50vw, 640px"
                   showBadges={false}
                   decorative
                 />
@@ -94,18 +85,10 @@ export default function FeaturedProjects() {
               {/* Content */}
               <div className="p-6 lg:p-5 flex flex-col flex-grow">
                 <ProjectBadges proyecto={proyecto} />
-                <h3
-                  className={`font-bold text-text-primary mb-3 leading-tight ${
-                    i === 0 ? "text-2xl lg:text-3xl" : "text-xl"
-                  }`}
-                >
+                <h3 className="text-xl font-bold text-text-primary mb-3 leading-tight">
                   {proyecto.nombre}
                 </h3>
-                <p
-                  className={`text-text-secondary text-sm mb-6 lg:mb-4 leading-relaxed ${
-                    i === 0 ? "" : "flex-grow"
-                  }`}
-                >
+                <p className="text-text-secondary text-sm mb-6 lg:mb-4 leading-relaxed flex-grow">
                   {proyecto.descripcion}
                 </p>
                 <div>

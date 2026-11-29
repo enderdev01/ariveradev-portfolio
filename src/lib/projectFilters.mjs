@@ -33,6 +33,8 @@ export const FILTRO_POR_CATEGORIA = {
   "Plataforma cívica": "platform",
   "Herramienta de datos": "platform",
   "Herramienta de privacidad": "platform",
+  "Experiencia con IA": "platform",
+  "Experiencia interactiva": "platform",
   "Proyecto web": "platform",
   "Juego online": "game",
 };
