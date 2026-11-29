@@ -10,6 +10,18 @@ import { catalogoCuradoHosts } from "./onilabs";
 // Never state client metrics or outcomes that the team has not provided.
 
 const proyectosSeoBase = {
+  23: {
+    slug: "santa-lee-tu-carta",
+    categoria: "Experiencia con IA",
+    desafio: "Hacer que la carta a Santa tenga respuesta: que el niño vea a Santa leer sus propias palabras y lo llame por su nombre, sin cobrarle nada a la familia.",
+    enfoque: "Sitio que toma la carta escrita por el niño y genera con inteligencia artificial una película personalizada en la que Santa la abre, la lee y responde. Es gratis y se sostiene con donaciones voluntarias por Yape, Plin o Ko-fi.",
+  },
+  22: {
+    slug: "gardencode",
+    categoria: "Experiencia interactiva",
+    desafio: "Convertir un mensaje para alguien especial en un detalle que se pueda regalar en segundos, sin apps ni envíos físicos.",
+    enfoque: "Jardín botánico digital con 20 especies dibujadas con caracteres: se elige una flor y su paleta, se escribe la carta, se le añade una canción y se genera un enlace que florece al abrirlo. Disponible en español e inglés.",
+  },
   20: {
     slug: "agent-notch",
     categoria: "Plataforma",
