@@ -31,21 +31,21 @@ export default function Hero() {
         </p>
 
         <h1 className="animate-fade-in-up stagger-2 text-[2.5rem] sm:text-5xl lg:text-[5.2rem] font-black leading-[1.04] sm:leading-[1.08] tracking-tight text-white mb-5 sm:mb-6">
-          Construimos software a medida{" "}
+          Hacemos software{" "}
           <br className="hidden sm:block" />
           <em className="font-medium not-italic text-accent-light">
-            para negocios reales
+            con curiosidad y cuidado
           </em>
         </h1>
 
         <p className="animate-fade-in-up stagger-3 text-base sm:text-lg md:text-xl text-white/75 max-w-2xl mx-auto mb-7 sm:mb-10 leading-relaxed font-light">
-          Desde microservicios hasta integraciones complejas.
-          <span className="hidden sm:inline">
-            {" "}Creamos soluciones{" "}
+          Tiendas, webs, apps y APIs para negocios.
+          <span>
+            {" "}Y en el laboratorio, lo que nos da curiosidad:{" "}
             <span className="text-white font-semibold">
-              tecnológicas robustas
-            </span>{" "}
-            que impulsan tu crecimiento digital.
+              notas cifradas sin servidor, un mapa que cuida tu ubicación y video con IA
+            </span>
+            .
           </span>
         </p>
 
@@ -55,7 +55,7 @@ export default function Hero() {
             className="group relative w-full max-w-xs sm:w-auto px-8 py-4 bg-primary text-white rounded-full font-bold text-lg overflow-hidden hover-press hover:bg-primary-dark shadow-[0_2px_6px_rgba(0,0,0,0.25)] focus-visible:outline-white"
           >
             <span className="relative z-10 flex items-center justify-center gap-2">
-              Agenda una llamada
+              Cuéntanos tu idea
               <svg className="w-5 h-5 transition-transform duration-hover-in ease-hover group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
@@ -66,7 +66,7 @@ export default function Hero() {
             href="/#proyectos"
             className="hidden sm:block ml-4 px-8 py-4 bg-white/5 border border-white/20 text-white rounded-full font-bold text-lg backdrop-blur-md hover-press hover:bg-white/10 hover:border-white/40 focus-visible:outline-white"
           >
-            Ver portfolio
+            Ver lo que hicimos
           </Link>
         </div>
 
@@ -87,15 +87,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden sm:block animate-fade-in stagger-4">
-        <div className="animate-scroll-bounce flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-hover-in ease-hover">
-          <span className="text-white/60 text-xs tracking-widest uppercase">Scroll</span>
-          <svg className="w-5 h-5 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7" />
-          </svg>
-        </div>
-      </div>
     </section>
   );
 }

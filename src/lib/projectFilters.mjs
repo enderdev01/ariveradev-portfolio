@@ -14,9 +14,9 @@ export const CATEGORIAS = [
   { label: "Ecommerce", value: "ecommerce" },
   { label: "Landing", value: "landing" },
   { label: "App Móvil", value: "app" },
-  { label: "Plataformas", value: "platform" },
+  { label: "IA y experiencias", value: "experience" },
+  { label: "Herramientas", value: "platform" },
   { label: "Juegos", value: "game" },
-  { label: "Próximamente", value: "proximamente", featured: true },
 ];
 
 export const FILTRO_POR_CATEGORIA = {
@@ -33,8 +33,8 @@ export const FILTRO_POR_CATEGORIA = {
   "Plataforma cívica": "platform",
   "Herramienta de datos": "platform",
   "Herramienta de privacidad": "platform",
-  "Experiencia con IA": "platform",
-  "Experiencia interactiva": "platform",
+  "Experiencia con IA": "experience",
+  "Experiencia interactiva": "experience",
   "Proyecto web": "platform",
   "Juego online": "game",
 };

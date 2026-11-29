@@ -16,12 +16,12 @@ export default function Services() {
           </Reveal>
           <Reveal blur delay={90}>
             <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-4xl font-bold mb-5 text-text-primary">
-              Nuestras Especialidades
+              Lo que sabemos construir
             </h2>
           </Reveal>
           <Reveal delay={180}>
             <p className="text-text-secondary text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Ofrecemos soluciones tecnológicas completas para impulsar tu negocio digital
+              De una tienda WooCommerce a cifrado en el navegador. Cada servicio tiene un proyecto real detrás.
             </p>
           </Reveal>
         </div>
@@ -46,12 +46,19 @@ export default function Services() {
                 <h3 className="font-semibold leading-tight sm:text-2xl transition-colors duration-hover-in ease-hover group-hover:text-primary">
                   {servicio.titulo}
                 </h3>
-                <p className="hidden sm:block text-base text-text-secondary leading-relaxed">
-                  {servicio.descripcion}
-                </p>
+                <div className="min-w-0 col-start-1 row-start-2 sm:col-start-auto sm:row-start-auto">
+                  <p className="hidden sm:block text-base text-text-secondary leading-relaxed">
+                    {servicio.descripcion}
+                  </p>
+                  {servicio.ejemplo && (
+                    <p className="text-sm text-text-muted sm:mt-2">
+                      Por ejemplo: <span className="font-medium text-text-secondary">{servicio.ejemplo}</span>
+                    </p>
+                  )}
+                </div>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-xl text-primary transition-transform duration-hover-in ease-hover group-hover:translate-x-1"
+                  className="col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto shrink-0 text-xl text-primary transition-transform duration-hover-in ease-hover group-hover:translate-x-1"
                 >
                   &rarr;
                 </span>

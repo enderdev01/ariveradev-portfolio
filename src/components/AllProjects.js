@@ -40,11 +40,7 @@ export default function AllProjects() {
                 type="button"
                 aria-pressed={activa === cat.value}
                 onClick={() => setActiva(cat.value)}
-                className={`px-4 py-1.5 rounded-md border text-sm font-medium transition-colors duration-hover-in ease-hover ${
-                  cat.featured
-                    ? "border-pink-300 bg-pink-50 text-pink-700 hover:border-pink-600 aria-pressed:border-pink-600 aria-pressed:bg-pink-600 aria-pressed:text-white aria-pressed:shadow-[0_8px_18px_rgba(219,39,119,0.22)]"
-                    : "border-slate-200 bg-transparent text-slate-500 hover:text-primary aria-pressed:border-primary aria-pressed:bg-blue-50 aria-pressed:text-primary"
-                }`}
+                className="px-4 py-1.5 rounded-md border text-sm font-medium transition-colors duration-hover-in ease-hover border-slate-200 bg-transparent text-slate-500 hover:text-primary aria-pressed:border-primary aria-pressed:bg-blue-50 aria-pressed:text-primary"
               >
                 {cat.label}
               </button>
