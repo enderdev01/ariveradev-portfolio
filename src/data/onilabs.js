@@ -51,6 +51,31 @@ export const servicios = [
   },
 ];
 
+// Own experiments with public code, shown in the home "Laboratorio" section.
+export const laboratorio = [
+  {
+    nombre: "Mis Servicios",
+    slug: "mis-servicios",
+    texto:
+      "Mapa de cortes de agua, luz e internet en Lima. Agrupa los reportes en hexágonos para no revelar dónde vive quien reporta.",
+    codigo: "https://github.com/enderdev01/mis-servicios-donde",
+  },
+  {
+    nombre: "Butacas Libres",
+    slug: "butacas-libres",
+    texto:
+      "Cruza Cineplanet, Cinemark y Cinépolis en vivo y te muestra cuántas butacas quedan libres en cada función.",
+    codigo: "https://github.com/enderdev01/butacas-libres",
+  },
+  {
+    nombre: "Agent Notch",
+    slug: "agent-notch",
+    texto:
+      "App para Mac que muestra a tus agentes de IA trabajando en el notch y te deja aprobar sus permisos desde ahí.",
+    codigo: "https://github.com/enderdev01/agent-notch",
+  },
+];
+
 export const equipo = [
   {
     id: 1,

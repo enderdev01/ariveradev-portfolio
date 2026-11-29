@@ -11,6 +11,7 @@ export default function Footer() {
   const navLinks = [
     { href: "/#servicios", label: "Servicios" },
     { href: "/#proyectos", label: "Proyectos" },
+    { href: "/#laboratorio", label: "Laboratorio" },
     { href: "/#proceso", label: "Proceso" },
     { href: "/#equipo", label: "Equipo" },
     { href: "/#contactanos", label: "Contacto" },
