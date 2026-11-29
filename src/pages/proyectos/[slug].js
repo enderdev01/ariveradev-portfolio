@@ -7,10 +7,12 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 import { proyectosReales } from "../../data/onilabs";
 import { proyectosSeo, getProyectoPorSlug } from "../../data/proyectos-seo";
 import { SITE_URL } from "../../lib/site";
+import ProjectBadges from "../../components/ProjectBadges";
+import { deriveNarrative } from "../../../scripts/lib/portfolio-classify.mjs";
 
 export default function ProyectoPage({ proyecto, relacionados }) {
   const pageUrl = `${SITE_URL}/proyectos/${proyecto.slug}`;
-  const titulo = `${proyecto.nombre} — Caso de ${proyecto.categoria} | Onilabs`;
+  const titulo = `${proyecto.nombre} — ${proyecto.categoria} | Onilabs`;
   const descripcion = proyecto.descripcion;
 
   const structuredData = {
@@ -93,9 +95,12 @@ export default function ProyectoPage({ proyecto, relacionados }) {
               ]}
             />
 
-            <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">
-              {proyecto.categoria}
-            </p>
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <p className="text-primary font-semibold text-sm tracking-widest uppercase">
+                {proyecto.categoria}
+              </p>
+              <ProjectBadges proyecto={proyecto} />
+            </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary leading-tight mb-6">
               {proyecto.nombre}
@@ -118,6 +123,8 @@ export default function ProyectoPage({ proyecto, relacionados }) {
               </div>
             )}
 
+            {proyecto.narrativa && (
+            <>
             <section className="mb-10">
               <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-4">
                 El desafío
@@ -135,6 +142,8 @@ export default function ProyectoPage({ proyecto, relacionados }) {
                 {proyecto.enfoque}
               </p>
             </section>
+            </>
+            )}
 
             <section className="mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-4">
@@ -168,17 +177,17 @@ export default function ProyectoPage({ proyecto, relacionados }) {
 
             <section className="border-t border-border pt-10 mb-14">
               <h2 className="text-2xl font-bold text-text-primary mb-3">
-                ¿Necesitás algo parecido?
+                ¿Necesitas algo parecido?
               </h2>
               <p className="text-text-secondary leading-relaxed mb-6">
-                Contanos qué tenés en mente y te respondemos con una propuesta
+                Cuéntanos qué tienes en mente y te respondemos con una propuesta
                 clara de alcance, tiempos y costos.
               </p>
               <Link
                 href="/#contactanos"
                 className="inline-block bg-primary text-white px-6 py-3 rounded-lg font-bold hover-press hover:bg-primary-dark"
               >
-                Contactanos
+                Escríbenos
               </Link>
             </section>
 
@@ -217,6 +226,11 @@ const construirProyecto = (id) => {
   const base = proyectosReales.find((proyecto) => proyecto.id === id);
   const seo = proyectosSeo[id];
   if (!base || !seo) return null;
+  // The sync script fills desafio/enfoque from a template when nobody wrote
+  // them; that text describes any website, so the page leaves it out.
+  const narrativa =
+    Boolean(seo.desafio) &&
+    seo.desafio !== deriveNarrative({ nombre: base.nombre, categoria: seo.categoria }).desafio;
   return {
     id,
     nombre: base.nombre,
@@ -224,7 +238,11 @@ const construirProyecto = (id) => {
     imagen: base.imagen || null,
     url: base.url || null,
     stack: base.stack,
+    propio: Boolean(base.propio),
     ...seo,
+    narrativa,
+    desafio: narrativa ? seo.desafio : null,
+    enfoque: narrativa ? seo.enfoque : null,
   };
 };
 

@@ -80,10 +80,10 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { href: "/#servicios", label: "Especialidades" },
-    { href: "/#proyectos", label: "Portfolio" },
-    { href: "/#proceso", label: "Metodología" },
-    { href: "/#equipo", label: "Colaboradores" },
+    { href: "/#servicios", label: "Servicios" },
+    { href: "/#proyectos", label: "Proyectos" },
+    { href: "/#proceso", label: "Proceso" },
+    { href: "/#equipo", label: "Equipo" },
   ];
 
   return (

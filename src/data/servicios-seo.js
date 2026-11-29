@@ -81,7 +81,7 @@ export const serviciosSeo = [
         titulo: "Qué suele necesitar una app de negocio",
         parrafos: [
           "Notificaciones push para avisar sin depender de que el usuario abra la app. Seguimiento de estados en tiempo real, que es lo que pide cualquier operación de entregas o servicios. Y modo offline para que la app siga siendo útil cuando la señal se cae.",
-          "Sobre todo eso, integración con los sistemas que ya usás: tu backend, tu CRM, tu pasarela de pagos. Una app aislada de tus datos es una app que nadie abre dos veces.",
+          "Sobre todo eso, integración con los sistemas que ya usas: tu backend, tu CRM, tu pasarela de pagos. Una app aislada de tus datos es una app que nadie abre dos veces.",
         ],
       },
       {
@@ -156,14 +156,14 @@ export const serviciosSeo = [
     titulo: "Integraciones y APIs | Onilabs",
     h1: "Integraciones, APIs y microservicios",
     descripcion:
-      "Integración de APIs, pasarelas de pago, CRMs y webhooks. Conectamos los sistemas que ya usás para que dejen de trabajar aislados.",
+      "Integración de APIs, pasarelas de pago, CRMs y webhooks. Conectamos los sistemas que ya usas para que dejen de trabajar aislados.",
     intro:
       "La mayoría de las empresas no necesita otro sistema: necesita que los que ya tiene se hablen entre sí. Eso es lo que hacemos acá.",
     secciones: [
       {
         titulo: "El problema de los sistemas aislados",
         parrafos: [
-          "Tenés una tienda por un lado, un CRM por otro y la facturación en un tercero. Alguien de tu equipo pasa datos a mano entre los tres, todos los días. Eso no es un problema de software: es un costo mensual disfrazado de tarea administrativa.",
+          "Tienes una tienda por un lado, un CRM por otro y la facturación en un tercero. Alguien de tu equipo pasa datos a mano entre los tres, todos los días. Eso no es un problema de software: es un costo mensual disfrazado de tarea administrativa.",
           "Una integración bien hecha elimina esa transcripción manual y, con ella, los errores que trae.",
         ],
       },

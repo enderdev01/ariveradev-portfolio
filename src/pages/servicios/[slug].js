@@ -136,17 +136,17 @@ export default function ServicioPage({ servicio }) {
 
             <section className="border-t border-border pt-10 mb-14">
               <h2 className="text-2xl font-bold text-text-primary mb-3">
-                ¿Tenés un proyecto en mente?
+                ¿Tienes un proyecto en mente?
               </h2>
               <p className="text-text-secondary leading-relaxed mb-6">
-                Contanos qué necesitás y te respondemos con una propuesta clara
+                Cuéntanos qué necesitas y te respondemos con una propuesta clara
                 de alcance, tiempos y costos.
               </p>
               <Link
                 href="/#contactanos"
                 className="inline-block bg-primary text-white px-6 py-3 rounded-lg font-bold hover-press hover:bg-primary-dark"
               >
-                Contactanos
+                Escríbenos
               </Link>
             </section>
 

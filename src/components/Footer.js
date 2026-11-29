@@ -9,8 +9,8 @@ export default function Footer() {
   // Absolute paths: the footer also renders on /servicios/* and /proyectos/*,
   // where a bare hash would resolve against the current page and do nothing.
   const navLinks = [
-    { href: "/#servicios", label: "Especialidades" },
-    { href: "/#proyectos", label: "Portfolio" },
+    { href: "/#servicios", label: "Servicios" },
+    { href: "/#proyectos", label: "Proyectos" },
     { href: "/#proceso", label: "Proceso" },
     { href: "/#equipo", label: "Equipo" },
     { href: "/#contactanos", label: "Contacto" },

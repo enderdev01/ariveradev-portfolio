@@ -1,5 +1,10 @@
 export default function ProjectBadges({ proyecto }) {
   const badges = [
+    // Own products, so the portfolio never presents them as client work.
+    proyecto.propio && {
+      label: "Proyecto propio",
+      className: "bg-surface text-text-secondary border-border",
+    },
     proyecto.nuevo && {
       label: "Nuevo",
       className: "bg-primary-soft text-primary-dark border-primary/25",

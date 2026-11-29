@@ -170,11 +170,6 @@ html {
   }
 }
 
-@keyframes scroll-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
 
 /* --- One-shot animation classes (Hero entrance, etc.) --- */
 
@@ -186,10 +181,6 @@ html {
 .animate-fade-in {
   animation: fade-in var(--motion-slow) var(--ease-out) both;
   will-change: opacity;
-}
-
-.animate-scroll-bounce {
-  animation: scroll-bounce 2s var(--ease-loop) infinite;
 }
 
 /* Legacy alias — maps old class name to new keyframe */

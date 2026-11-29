@@ -16,17 +16,17 @@ export default function FeaturedProjects() {
         <div className="text-center mb-10 sm:mb-12 lg:mb-8">
           <Reveal blur>
             <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">
-              Nuestro trabajo
+              Lo que hemos hecho
             </p>
           </Reveal>
           <Reveal blur delay={90}>
             <h2 className="mb-4 text-2xl sm:text-4xl md:text-5xl lg:text-4xl font-bold text-text-primary">
-              Portfolio
+              Proyectos
             </h2>
           </Reveal>
           <Reveal delay={180}>
             <p className="mx-auto max-w-2xl text-base sm:text-lg text-text-secondary leading-relaxed">
-              Proyectos reales que hemos desarrollado para nuestros clientes
+              Trabajos para clientes y proyectos propios, donde probamos las ideas que nos dan curiosidad.
             </p>
           </Reveal>
         </div>
@@ -49,9 +49,15 @@ export default function FeaturedProjects() {
                 />
               </div>
               <div className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">
-                <h3 className="font-bold leading-tight text-text-primary">
-                  {proyecto.nombre}
-                </h3>
+                <div className="min-w-0">
+                  <ProjectBadges proyecto={proyecto} />
+                  <h3 className="mt-2 font-bold leading-tight text-text-primary">
+                    {proyecto.nombre}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-text-secondary">
+                    {proyecto.descripcion}
+                  </p>
+                </div>
                 <span
                   aria-hidden="true"
                   className="shrink-0 text-xl text-primary transition-transform duration-hover-in ease-hover group-hover:translate-x-1"
@@ -85,7 +91,7 @@ export default function FeaturedProjects() {
               {/* Content */}
               <div className="p-6 lg:p-5 flex flex-col flex-grow">
                 <ProjectBadges proyecto={proyecto} />
-                <h3 className="text-xl font-bold text-text-primary mb-3 leading-tight">
+                <h3 className="mt-3 text-xl font-bold text-text-primary mb-3 leading-tight">
                   {proyecto.nombre}
                 </h3>
                 <p className="text-text-secondary text-sm mb-6 lg:mb-4 leading-relaxed flex-grow">
@@ -97,9 +103,10 @@ export default function FeaturedProjects() {
                       href={proyecto.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block text-text-secondary text-sm font-medium py-2 px-5 rounded-md bg-border hover:bg-surface-alt transition-colors duration-hover-in ease-hover"
+                      className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark transition-colors duration-hover-in ease-hover"
                     >
                       Ver proyecto
+                      <span aria-hidden="true" className="transition-transform duration-hover-in ease-hover group-hover/link:translate-x-0.5">&rarr;</span>
                     </a>
                   ) : (
                     <span className="inline-block text-text-muted text-sm font-medium py-2 px-5 rounded-md bg-surface">

@@ -7,42 +7,47 @@ export const servicios = [
     titulo: "Desarrollo Web",
     slug: "desarrollo-web",
     descripcion:
-      "Landing pages, sitios corporativos, dashboards y aplicaciones SaaS con tecnologías modernas y escalables.",
+      "Landings, sitios, dashboards y apps web que cargan rápido y se ven bien en el celular.",
+    ejemplo: "Integra, Versus Electoral Perú",
   },
   {
     id: 2,
     titulo: "Aplicaciones Móviles",
     slug: "aplicaciones-moviles",
     descripcion:
-      "Apps nativas y multiplataforma para Android e iOS con React Native e Ionic.",
+      "Apps para Android e iOS con React Native e Ionic, y apps nativas para Mac con SwiftUI.",
+    ejemplo: "Impuestos Perú, Agent Notch",
   },
   {
     id: 3,
-    titulo: "Microservicios & Integraciones",
+    titulo: "Integraciones y APIs",
     slug: "integraciones-api",
     descripcion:
-      "APIs RESTful, integraciones con CRMs, sistemas de pagos, colas de mensajería y webhooks.",
+      "Conectamos tu tienda, tu CRM y tus pagos para que nadie tenga que pasar datos a mano.",
+    ejemplo: "Butacas Libres",
   },
   {
     id: 4,
-    titulo: "Ecommerce/WooCommerce",
+    titulo: "Tiendas online",
     slug: "ecommerce-woocommerce",
     descripcion:
-      "Tiendas online optimizadas, plugins personalizados, integración de pagos y gestión de inventario.",
+      "Tiendas WooCommerce con pagos online, inventario y plugins hechos a tu medida.",
+    ejemplo: "Taffe Regalos, BKS Moda",
   },
   {
     id: 5,
     titulo: "Arquitectura Escalable",
     slug: "software-a-medida",
     descripcion:
-      "Diseño de sistemas robustos, cloud deployment, CI/CD y optimización de performance.",
+      "Sistemas pensados para crecer: nube, despliegue automático y buen rendimiento.",
+    ejemplo: "Mis Servicios",
   },
   {
     id: 6,
     titulo: "Mantenimiento & Evolución",
     slug: "mantenimiento-web",
     descripcion:
-      "Soporte continuo, mejoras incrementales, observabilidad y monitoreo de aplicaciones.",
+      "Seguimos contigo después del lanzamiento: mejoras, monitoreo y soporte.",
   },
 ];
 
@@ -52,7 +57,7 @@ export const equipo = [
     nombre: "ENDER",
     nombreReal: "Anthoni Rivera La Rosa",
     rol: "CEO y fundador",
-    bio: "Lidera la visión estratégica y las relaciones con clientes, enfocado en entregar soluciones que generen valor real.",
+    bio: "Fundó OniLabs. Es quien conversa contigo al inicio y se asegura de que lo que construimos te sirva de verdad.",
     iniciales: "E",
     imagen: "/ender.png",
   },
@@ -60,7 +65,7 @@ export const equipo = [
     id: 2,
     nombre: "AKHSEL",
     rol: "Developer",
-    bio: "Especialista en desarrollo full-stack y arquitectura de sistemas escalables con experiencia en tecnologías modernas.",
+    bio: "Programa de punta a punta, del servidor a la pantalla, y piensa cada sistema para que aguante cuando crezcas.",
     iniciales: "A",
     imagen: "/ahksel.png",
   },
@@ -68,7 +73,7 @@ export const equipo = [
     id: 3,
     nombre: "XNELIUS",
     rol: "Product Designer & Developer",
-    bio: "Experto en desarrollo y diseño de producto, crea herramientas web que convierten ideas en experiencias claras y funcionales.",
+    bio: "Diseña y programa. Convierte ideas sueltas en herramientas web claras y fáciles de usar.",
     iniciales: "X",
     imagen: "/xnelius.png",
   },
@@ -79,21 +84,21 @@ export const procesoi = [
     id: 1,
     paso: "Descubrimiento",
     descripcion:
-      "Analizamos tus necesidades, objetivos y contexto del negocio para definir el alcance del proyecto.",
+      "Conversamos sobre tu negocio, tus clientes y lo que quieres lograr. Así definimos juntos qué vamos a construir.",
     entregable: "Documento de alcance con objetivos, usuarios y riesgos.",
   },
   {
     id: 3,
-    paso: "Diseño/Arquitectura",
+    paso: "Diseño",
     descripcion:
-      "Diseñamos la experiencia de usuario y arquitectura técnica que garantice escalabilidad y mantenibilidad.",
+      "Diseñamos cómo se verá y cómo funcionará por dentro, y lo revisas antes de que escribamos código.",
     entregable: "Prototipo navegable y diagrama de arquitectura.",
   },
   {
     id: 5,
-    paso: "Deploy/Soporte",
+    paso: "Lanzamiento y soporte",
     descripcion:
-      "Desplegamos en producción y brindamos soporte continuo, monitoreo y mejoras basadas en métricas reales.",
+      "Lo publicamos, te dejamos los accesos a tu nombre y seguimos cerca para soporte y mejoras.",
     entregable: "Sistema en producción, accesos, documentación y plan de soporte.",
   },
 ];
@@ -103,14 +108,14 @@ export const procesop = [
     id: 2,
     paso: "Propuesta",
     descripcion:
-      "Presentamos una propuesta técnica detallada con tiempos, tecnologías y presupuesto ajustado a tus requerimientos.",
+      "Te enviamos por escrito qué haremos, en cuánto tiempo, con qué tecnología y cuánto cuesta.",
     entregable: "Propuesta con cronograma, stack y presupuesto.",
   },
   {
     id: 4,
     paso: "Desarrollo",
     descripcion:
-      "Desarrollamos iterativamente con entregas incrementales, manteniendo comunicación constante y feedback continuo.",
+      "Construimos por partes y te mostramos avances seguido, para que opines a tiempo.",
     entregable: "Versiones funcionales en un entorno de pruebas para tu revisión.",
   },
 ];
@@ -120,6 +125,7 @@ const proyectosBaseSinGenerar = [
     id: 23,
     nombre: "Santa lee tu carta",
     nuevo: true,
+    propio: true,
     imagen: "/portfolio/santa-lee-tu-carta.png",
     url: "https://santaleetucarta.lat/",
     descripcion: "Los niños escriben su carta a Santa y reciben gratis una película donde Santa la abre, la lee y los saluda por su nombre.",
@@ -129,6 +135,7 @@ const proyectosBaseSinGenerar = [
     id: 22,
     nombre: "Gardencode",
     nuevo: true,
+    propio: true,
     imagen: "/portfolio/gardencode.png",
     url: "https://gardencode.vercel.app/",
     descripcion: "Jardín botánico digital: eliges una flor, le dedicas una canción y guardas tu mensaje en un enlace que cobra vida al abrirlo.",
@@ -138,6 +145,7 @@ const proyectosBaseSinGenerar = [
     id: 20,
     nombre: "Agent Notch",
     nuevo: true,
+    propio: true,
     imagen: "/portfolio/agent-notch.png",
     url: "https://github.com/enderdev01/agent-notch",
     descripcion: "Aplicación para macOS que muestra la actividad de agentes de programación con IA en el notch y permite responder solicitudes de permisos.",
@@ -147,6 +155,7 @@ const proyectosBaseSinGenerar = [
     id: 21,
     nombre: "Mis Servicios",
     nuevo: true,
+    propio: true,
     imagen: "/portfolio/mis-servicios.png",
     url: "https://www.reportatuservicio.lat/",
     descripcion: "Piloto comunitario para reportar y consultar cortes de agua, luz e internet en zonas de Lima, con protección de la ubicación exacta.",
