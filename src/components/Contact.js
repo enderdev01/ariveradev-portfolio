@@ -107,13 +107,8 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8 sm:mb-12 lg:mb-8">
           <Reveal blur>
-            <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">
-              Hablemos
-            </p>
-          </Reveal>
-          <Reveal blur delay={90}>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary">
-              Contáctanos
+              Hablemos
             </h2>
           </Reveal>
         </div>

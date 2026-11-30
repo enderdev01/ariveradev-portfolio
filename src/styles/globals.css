@@ -13,6 +13,11 @@
   font-family: "Patrick Hand", cursive;
 }
 
+/* Avoid one-word last lines; browsers without support wrap as before. */
+p {
+  text-wrap: pretty;
+}
+
 :root {
   /* Base colors */
   --background: #FFFFFF;

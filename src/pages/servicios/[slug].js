@@ -93,7 +93,7 @@ export default function ServicioPage({ servicio }) {
               {servicio.h1}
             </h1>
 
-            <p className="text-lg text-text-secondary leading-relaxed mb-14">
+            <p className="max-w-prose text-lg text-text-secondary leading-relaxed mb-14">
               {servicio.intro}
             </p>
 
@@ -105,7 +105,7 @@ export default function ServicioPage({ servicio }) {
                 {seccion.parrafos.map((parrafo, i) => (
                   <p
                     key={i}
-                    className="text-text-secondary leading-relaxed mb-4 last:mb-0"
+                    className="max-w-prose text-text-secondary leading-relaxed mb-4 last:mb-0"
                   >
                     {parrafo}
                   </p>
@@ -126,7 +126,7 @@ export default function ServicioPage({ servicio }) {
                     <dt className="font-semibold text-text-primary mb-2">
                       {item.pregunta}
                     </dt>
-                    <dd className="text-text-secondary leading-relaxed">
+                    <dd className="max-w-prose text-text-secondary leading-relaxed">
                       {item.respuesta}
                     </dd>
                   </div>
@@ -138,7 +138,7 @@ export default function ServicioPage({ servicio }) {
               <h2 className="text-2xl font-bold text-text-primary mb-3">
                 ¿Tienes un proyecto en mente?
               </h2>
-              <p className="text-text-secondary leading-relaxed mb-6">
+              <p className="max-w-prose text-text-secondary leading-relaxed mb-6">
                 Cuéntanos qué necesitas y te respondemos con una propuesta clara
                 de alcance, tiempos y costos.
               </p>

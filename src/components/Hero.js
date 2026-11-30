@@ -25,11 +25,6 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-20 max-w-5xl mx-auto px-4 text-center">
-        {/* Tagline */}
-        <p className="animate-fade-in-up stagger-1 hidden sm:inline-block text-base font-semibold tracking-widest uppercase text-accent-light mb-6 px-4 py-1.5 rounded-full border border-accent-light/30 bg-accent-light/10 backdrop-blur-sm">
-          Laboratorio de programación
-        </p>
-
         <h1 className="animate-fade-in-up stagger-2 text-[2.5rem] sm:text-5xl lg:text-[5.2rem] font-black leading-[1.04] sm:leading-[1.08] tracking-tight text-white mb-5 sm:mb-6">
           Hacemos software{" "}
           <br className="hidden sm:block" />

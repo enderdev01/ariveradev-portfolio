@@ -15,13 +15,8 @@ export default function FeaturedProjects() {
         {/* Section header */}
         <div className="text-center mb-10 sm:mb-12 lg:mb-8">
           <Reveal blur>
-            <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">
-              Lo que hemos hecho
-            </p>
-          </Reveal>
-          <Reveal blur delay={90}>
             <h2 className="mb-4 text-2xl sm:text-4xl md:text-5xl lg:text-4xl font-bold text-text-primary">
-              Proyectos
+              Lo que hemos hecho
             </h2>
           </Reveal>
           <Reveal delay={180}>
