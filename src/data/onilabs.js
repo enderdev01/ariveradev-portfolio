@@ -59,6 +59,7 @@ export const laboratorio = [
     texto:
       "Mapa de cortes de agua, luz e internet en Lima. Agrupa los reportes en hexágonos para no revelar dónde vive quien reporta.",
     codigo: "https://github.com/enderdev01/mis-servicios-donde",
+    demo: "hexagonos",
   },
   {
     nombre: "Butacas Libres",
@@ -73,6 +74,7 @@ export const laboratorio = [
     texto:
       "App para Mac que muestra a tus agentes de IA trabajando en el notch y te deja aprobar sus permisos desde ahí.",
     codigo: "https://github.com/enderdev01/agent-notch",
+    demo: "notch",
   },
 ];
 
