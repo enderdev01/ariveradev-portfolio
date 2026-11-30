@@ -96,7 +96,7 @@ export default function ProyectoPage({ proyecto, relacionados }) {
             />
 
             <div className="flex flex-wrap items-center gap-3 mb-3">
-              <p className="text-primary font-semibold text-sm tracking-widest uppercase">
+              <p className="text-sm font-medium text-text-secondary">
                 {proyecto.categoria}
               </p>
               <ProjectBadges proyecto={proyecto} />
@@ -106,7 +106,7 @@ export default function ProyectoPage({ proyecto, relacionados }) {
               {proyecto.nombre}
             </h1>
 
-            <p className="text-lg text-text-secondary leading-relaxed mb-10">
+            <p className="max-w-prose text-lg text-text-secondary leading-relaxed mb-10">
               {descripcion}
             </p>
 
@@ -129,7 +129,7 @@ export default function ProyectoPage({ proyecto, relacionados }) {
               <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-4">
                 El desafío
               </h2>
-              <p className="text-text-secondary leading-relaxed">
+              <p className="max-w-prose text-text-secondary leading-relaxed">
                 {proyecto.desafio}
               </p>
             </section>
@@ -138,7 +138,7 @@ export default function ProyectoPage({ proyecto, relacionados }) {
               <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-4">
                 Cómo lo resolvimos
               </h2>
-              <p className="text-text-secondary leading-relaxed">
+              <p className="max-w-prose text-text-secondary leading-relaxed">
                 {proyecto.enfoque}
               </p>
             </section>

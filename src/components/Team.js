@@ -15,11 +15,6 @@ export default function Team() {
       <div className="w-full px-4 sm:px-8 lg:px-8 lg:max-w-7xl lg:mx-auto">
         <div className="text-center mb-10 sm:mb-12 lg:mb-8">
           <Reveal blur>
-            <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">
-              Equipo
-            </p>
-          </Reveal>
-          <Reveal blur delay={90}>
             <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-4xl font-bold mb-4 text-text-primary">
               Las personas detrás
             </h2>

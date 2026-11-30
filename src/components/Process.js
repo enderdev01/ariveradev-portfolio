@@ -15,11 +15,6 @@ export default function Process() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center lg:text-left mb-10 sm:mb-12 lg:mb-8">
           <Reveal blur>
-            <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">
-              Paso a paso
-            </p>
-          </Reveal>
-          <Reveal blur delay={90}>
             <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-4xl font-bold text-text-primary">
               Así trabajamos contigo
             </h2>

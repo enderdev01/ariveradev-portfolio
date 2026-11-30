@@ -21,9 +21,6 @@ export default function AllProjects() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="mb-10">
-          <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">
-            Nuestro trabajo
-          </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-primary mb-8">
             Portfolio
           </h1>
