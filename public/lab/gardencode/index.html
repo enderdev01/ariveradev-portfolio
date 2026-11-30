@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Gardencode</title>
+    <style>
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-weight: 500;
+        src: url("fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-weight: 600;
+        src: url("fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #f9fafc;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="flor" aria-hidden="true"></canvas>
+    <!-- Gardencode's own engine (github.com/jorgelvl133/Garden-code), unmodified.
+         It sizes itself to the window, so it runs inside this page's iframe. -->
+    <script src="flora-engine.js"></script>
+    <script>
+      (async () => {
+        const { FloraEngine, SPECIES_CATALOG } = window.FloraMatrix;
+        const especies = new Set(SPECIES_CATALOG.map((s) => s.id));
+        const pedida = new URLSearchParams(location.search).get("flor");
+        // The atlas draws glyphs with IBM Plex Mono; build it after the font is ready.
+        await Promise.all([
+          document.fonts.load('500 12px "IBM Plex Mono"'),
+          document.fonts.load('600 12px "IBM Plex Mono"'),
+        ]).catch(() => {});
+        const motor = new FloraEngine(document.getElementById("flor"), {
+          species: especies.has(pedida) ? pedida : "rose",
+          viewMode: "focus",
+        });
+        addEventListener("message", (e) => {
+          if (e.origin !== location.origin) return;
+          const flor = e.data && e.data.flor;
+          if (especies.has(flor)) motor.setConfig({ species: flor, replay: true });
+        });
+      })();
+    </script>
+  </body>
+</html>

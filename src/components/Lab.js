@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import DemoCifrado from "./lab/DemoCifrado";
+import DemoGardencode from "./lab/DemoGardencode";
+import DemoSanta from "./lab/DemoSanta";
 import DemoHexagonos from "./lab/DemoHexagonos";
 import DemoNotch from "./lab/DemoNotch";
 import { laboratorio } from "../data/onilabs";
@@ -14,6 +16,22 @@ const DEMOS = [
     proyecto: "/proyectos/selnote-web",
     codigo: "https://github.com/enderdev01/selnote-web",
     Demo: DemoCifrado,
+  },
+  {
+    id: "gardencode",
+    nombre: "Gardencode",
+    titulo: "así florece tu dedicatoria en Gardencode",
+    proyecto: "/proyectos/gardencode",
+    codigo: "https://github.com/jorgelvl133/Garden-code",
+    Demo: DemoGardencode,
+  },
+  {
+    id: "santa",
+    nombre: "Santa lee tu carta",
+    titulo: "así llega tu carta a la película de Santa",
+    proyecto: "/proyectos/santa-lee-tu-carta",
+    codigo: null,
+    Demo: DemoSanta,
   },
   {
     id: "hexagonos",
@@ -68,14 +86,16 @@ function PanelDemos({ activa, onCambiar }) {
         >
           Cómo funciona {demo.nombre}
         </Link>
-        <a
-          href={demo.codigo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-white/75 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-light rounded-sm"
-        >
-          Ver código
-        </a>
+        {demo.codigo && (
+          <a
+            href={demo.codigo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white/75 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-light rounded-sm"
+          >
+            Ver código
+          </a>
+        )}
       </div>
     </div>
   );
