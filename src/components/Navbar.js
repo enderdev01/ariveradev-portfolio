@@ -82,6 +82,7 @@ export default function Navbar() {
   const navLinks = [
     { href: "/#servicios", label: "Servicios" },
     { href: "/#proyectos", label: "Proyectos" },
+    { href: "/#laboratorio", label: "Laboratorio" },
     { href: "/#proceso", label: "Proceso" },
     { href: "/#equipo", label: "Equipo" },
   ];

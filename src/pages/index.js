@@ -9,6 +9,7 @@ import Team from "../components/Team";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import FeaturedProjects from "@/components/FeaturedProjects";
+import Lab from "../components/Lab";
 import { SITE_URL } from "../lib/site";
 import { scrollToSection } from "../lib/smoothScroll";
 
@@ -131,6 +132,7 @@ export default function Home() {
           <Hero />
           <Services />
           <FeaturedProjects />
+          <Lab />
           <Process />
           <Team />
           <Contact />
