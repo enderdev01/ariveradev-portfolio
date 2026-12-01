@@ -4,6 +4,7 @@ Next.js 13 (pages router) site for onilabs.site. Page content lives in `src/data
 
 ## Verify
 - `npm run verify`: lint, unit tests (sync scripts and `scripts/checks/`), production build, then a Chromium smoke test of the main pages (`tests/smoke.test.mjs`). It is the same command CI runs.
+- Node 24, from `.nvmrc`: the same major as CI and Vercel. Run `nvm use` before verify; a pass on another major proves less.
 - First time on a machine: `npx playwright install chromium`.
 - Before a change, state its done criterion: a command plus its expected output, or a page plus what must be visible. Run verify once before opening the PR, not on every turn, and paste its last lines in the PR body.
 - Every PR also runs `PR hygiene`: no AI attribution in the body or commits (`node scripts/checks/attribution.mjs`), and this file's Verify or See it updated when scripts, lint/build config, workflows or `.claude/launch.json` change (`node scripts/checks/claude-md-drift.mjs`, or a PR body line `CLAUDE.md: no change needed, <reason>`).

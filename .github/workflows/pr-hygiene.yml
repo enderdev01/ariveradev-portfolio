@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7.0.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - name: Check PR body and commit messages
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7.0.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - name: Check Verify and See it follow run config changes
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
