@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "sync:portfolio": "node scripts/sync-portfolio.mjs",
-    "test:portfolio": "node --test scripts/tests/*.test.mjs"
+    "test:portfolio": "node --test scripts/tests/*.test.mjs",
+    "test:smoke": "node --test tests/smoke.test.mjs",
+    "verify": "npm run lint && npm run test:portfolio && npm run build && npm run test:smoke"
   },
   "dependencies": {
     "@next/font": "13.1.6",
