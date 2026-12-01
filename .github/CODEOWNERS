@@ -1,0 +1,13 @@
+# Paths that control the checks, the agent, secrets or dependencies.
+# A PR touching them needs the owner's review once "Require review from Code
+# Owners" is on for main, and must never auto-merge.
+/.github/              @enderdev01
+/CLAUDE.md             @enderdev01
+/.claude/              @enderdev01
+/tests/                @enderdev01
+/.eslintrc.json        @enderdev01
+/next.config.js        @enderdev01
+/package.json          @enderdev01
+/src/pages/api/        @enderdev01
+/scripts/sync-portfolio.mjs  @enderdev01
+/scripts/lib/          @enderdev01

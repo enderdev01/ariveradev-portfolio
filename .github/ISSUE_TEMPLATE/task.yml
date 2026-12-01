@@ -1,0 +1,53 @@
+name: Task for Claude
+description: A small, checkable change. The owner approves it and adds the `claude` label to have Claude open a PR.
+labels:
+  - status:needs-review
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Claude works only from what is written here. When it is approved, the owner adds `status:approved` and then `claude`.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      description: Becomes the PR's `type:*` label.
+      options:
+        - feature
+        - bug
+        - chore
+        - docs
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true after this change, in one or two sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: |
+        How anyone can check it is done, without judgment calls. Either a command plus its expected output,
+        or a page and screen size plus what must be visible.
+      placeholder: |
+        `npm run verify` passes and `/servicios` at 375px wide shows the "Agenda una llamada" button above the fold.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What Claude must not change in this task.
+      placeholder: |
+        - No copy changes on other pages
+        - No new dependencies
+    validations:
+      required: true
