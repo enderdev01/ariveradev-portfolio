@@ -53,4 +53,6 @@ test("a waiver line with a reason satisfies the check, a bare one does not", () 
   const change = { ...base, changedFiles: [".github/workflows/ci.yml"] };
   assert.equal(findDrift({ ...change, prBody: "Summary\nCLAUDE.md: no change needed, only bumps an action version\n" }).ok, true);
   assert.equal(findDrift({ ...change, prBody: "CLAUDE.md: no change needed," }).ok, false);
+  assert.equal(findDrift({ ...change, prBody: "Resumen\nCLAUDE.md: sin cambios, solo sube la versión de una action\n" }).ok, true);
+  assert.equal(findDrift({ ...change, prBody: "CLAUDE.md: sin cambios," }).ok, false);
 });
