@@ -76,7 +76,11 @@ jobs:
             ${{ github.event.issue.body }}
             </issue>
 
-            Follow CLAUDE.md. Steps:
+            Follow CLAUDE.md, including its "## Language" rule: everything the owner reads (the PR
+            title after its conventional prefix, the PR body, issue comments) is in neutral,
+            professional Spanish; code, code comments, commit messages and branch names stay in English.
+
+            Steps:
             1. Find the issue's goal, its "Done when" criterion and its "Out of scope".
                If there is no checkable done criterion, or the issue does not carry
                the label status:approved, go to "If you cannot finish".
@@ -87,23 +91,25 @@ jobs:
                "Out of scope" and of the paths CLAUDE.md "## Never" lists.
             5. Run `npm run verify`. It must pass. Never weaken, skip or delete a
                test or check to make it pass.
-            6. Commit with a conventional commit message (no AI attribution, no
-               Co-Authored-By line) and run: git push -u origin ${{ env.BRANCH }}
+            6. Commit with a conventional commit message in English (no AI attribution,
+               no Co-Authored-By line) and run: git push -u origin ${{ env.BRANCH }}
             7. Open the PR with `gh pr create --base main --head ${{ env.BRANCH }}`,
-               a conventional commit title, and `--label type:<x>` where <x> is the
-               issue's "Type" field (feature, bug, chore or docs). The body has:
-               - "Closes #${{ github.event.issue.number }}"
-               - "Done when": the criterion, quoted from the issue
-               - "Evidence": the command that checks the criterion and its real
+               a title with the conventional prefix in English and the description in
+               Spanish (for example `fix(rediseno-web): quitar el scroll lateral a 375px`),
+               and `--label type:<x>` where <x> is the issue's "Type" field (feature, bug,
+               chore or docs). The body, in Spanish, has:
+               - "Closes #${{ github.event.issue.number }}" (keep "Closes" in English: PR Policy reads it)
+               - "Hecho cuando": the criterion, quoted from the issue
+               - "Evidencia": the command that checks the criterion and its real
                  output, plus the last lines of `npm run verify`
-               - "Changes": one line per file changed
-               Nothing after "Changes": no AI attribution or "Generated with" footer.
+               - "Cambios": one line per file changed
+               Nothing after "Cambios": no AI attribution or "Generado con" footer.
 
             If you cannot finish (no done criterion, not approved, verify still
             fails after honest attempts, or the task needs a dependency, a secret
             or a path you must not touch): open no PR. Run
-            `gh issue comment ${{ github.event.issue.number }} --body "..."` with
-            what blocked you and what the owner should decide, then stop.
+            `gh issue comment ${{ github.event.issue.number }} --body "..."`, in Spanish,
+            with what blocked you and what the owner should decide, then stop.
 
       - name: Check that the PR exists
         env:
@@ -111,6 +117,6 @@ jobs:
         run: |
           count=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq length)
           if [ "$count" != "1" ]; then
-            echo "::error::No open PR from $BRANCH. Read the issue comments and the Claude step log."
+            echo "::error::No hay un PR abierto desde $BRANCH. Revisa los comentarios del issue y el log del paso de Claude."
             exit 1
           fi

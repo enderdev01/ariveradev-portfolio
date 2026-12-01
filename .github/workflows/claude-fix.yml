@@ -42,19 +42,19 @@ jobs:
           read -r branch cross head <<<"$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" \
             --json headRefName,isCrossRepository,headRefOid --jq '"\(.headRefName) \(.isCrossRepository) \(.headRefOid)"')"
           if [[ "$branch" != claude/* || "$cross" != "false" ]]; then
-            echo "Not a Claude PR from this repo; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+            echo "No es un PR de Claude de este repo; se omite."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           used=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
             --jq '.[] | select(.body | startswith("<!-- claude-fix-round -->")) | .id' | wc -l)
           if [ "$used" -ge 2 ]; then
             gh pr edit "$PR" -R "$GITHUB_REPOSITORY" --add-label needs-human \
-              || echo "::warning::Could not add the needs-human label. Does it exist?"
-            gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body "Two fix rounds used. Claude stops here; this PR needs a human."
+              || echo "::warning::No se pudo agregar el label needs-human. ¿Existe en el repo?"
+            gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body "Se usaron las dos rondas de corrección. Claude se detiene aquí; este PR necesita a una persona."
             echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           round=$((used + 1))
           gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body "<!-- claude-fix-round -->
-          Fix round $round of 2 started: $RUN_URL"
+          Ronda de corrección $round de 2 iniciada: $RUN_URL"
           { echo "go=true"; echo "pr=$PR"; echo "branch=$branch"; echo "head=$head"; echo "round=$round"; } >> "$GITHUB_OUTPUT"
 
   fix:
@@ -112,7 +112,10 @@ jobs:
             Review id (empty for a conversation comment): ${{ github.event.review.id }}. For a review,
             read its inline comments too: `gh api repos/${{ github.repository }}/pulls/${{ needs.gate.outputs.pr }}/reviews/<review id>/comments`
 
-            Follow CLAUDE.md. Steps:
+            Follow CLAUDE.md, including its "## Language" rule: PR comments for the owner are in
+            neutral, professional Spanish; code, tests, code comments and commit messages stay in English.
+
+            Steps:
             1. Read the PR (`gh pr view ${{ needs.gate.outputs.pr }}`), its diff and the issue it closes.
             2. Fix exactly what the owner asked. Nothing else.
             3. Push up the ladder: add the test (in tests/ or scripts/tests/) that would have caught
@@ -122,16 +125,16 @@ jobs:
                base branch's copy.
             4. Run `npm run verify`. It must pass. Never weaken, skip or delete a test or check.
             5. Stage only the files you changed, by path. Never `git add -A` or `git add .`.
-               Commit with a conventional message (no AI attribution, no Co-Authored-By line) and run
+               Commit with a conventional message in English (no AI attribution, no Co-Authored-By line) and run
                `git push origin HEAD:${{ needs.gate.outputs.branch }}`.
-            6. `gh pr comment ${{ needs.gate.outputs.pr }} --body "..."` with:
-               "Fix round ${{ needs.gate.outputs.round }}: <what changed>.
-               Ladder: <test file and test name> | <the CLAUDE.md rule, quoted>.
-               Evidence: <the new test failing before and passing after, and the last lines of npm run verify>."
+            6. `gh pr comment ${{ needs.gate.outputs.pr }} --body "..."`, in Spanish, with:
+               "Ronda de corrección ${{ needs.gate.outputs.round }}: <qué cambió>.
+               Escalón: <archivo y nombre del test> | <la regla de CLAUDE.md, citada>.
+               Evidencia: <el test nuevo fallando antes y pasando después, y las últimas líneas de npm run verify>."
 
             If you cannot do it (the request is unclear, needs a dependency or a path you must not
-            touch, or verify still fails after honest attempts): push nothing, and comment on the PR
-            with what blocked you and what the owner should decide.
+            touch, or verify still fails after honest attempts): push nothing, and comment on the PR,
+            in Spanish, with what blocked you and what the owner should decide.
 
       - name: Check that a fix was pushed
         env:
@@ -141,6 +144,6 @@ jobs:
         run: |
           now=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
           if [ "$now" = "$BEFORE" ]; then
-            echo "::error::No new commit on the PR. Read Claude's comment on the PR."
+            echo "::error::No hay un commit nuevo en el PR. Lee el comentario de Claude en el PR."
             exit 1
           fi

@@ -1,7 +1,8 @@
 // Fails a PR that changes how the project is verified or run (package.json
 // scripts, lint/build/test config, workflows, the dev server launch config)
 // without updating `## Verify` or `## See it` in CLAUDE.md. When no update is
-// needed, the PR body says why on a line: "CLAUDE.md: no change needed, <reason>".
+// needed, the PR body says why on a line: "CLAUDE.md: sin cambios, <motivo>"
+// (or the older English form "CLAUDE.md: no change needed, <reason>").
 //
 // CI: PR_BODY, BASE_SHA and HEAD_SHA come from the pull_request event.
 // Local: node scripts/checks/claude-md-drift.mjs (compares origin/main...HEAD).
@@ -16,7 +17,7 @@ const RUN_CONFIG = [
   /^\.claude\/launch\.json$/,
   /^\.nvmrc$/,
 ];
-const WAIVER = /^CLAUDE\.md: no change needed,\s*\S.{5,}/im;
+const WAIVER = /^CLAUDE\.md: (no change needed|sin cambios),\s*\S.{5,}/im;
 
 export function section(markdown = "", heading) {
   const lines = markdown.split("\n");
@@ -69,12 +70,16 @@ function main() {
     prBody: process.env.PR_BODY,
   });
   if (!ok) {
-    console.error(`This PR changes how the project is verified or run: ${triggers.join(", ")}.`);
-    console.error("Update `## Verify` or `## See it` in CLAUDE.md, or add a PR body line:");
-    console.error('"CLAUDE.md: no change needed, <reason>".');
+    console.error(`Este PR cambia cómo se verifica o se ejecuta el proyecto: ${triggers.join(", ")}.`);
+    console.error("Actualiza `## Verify` o `## See it` en CLAUDE.md, o agrega una línea al cuerpo del PR:");
+    console.error('"CLAUDE.md: sin cambios, <motivo>".');
     process.exit(1);
   }
-  console.log(triggers.length ? `Run config changed (${triggers.join(", ")}); CLAUDE.md is in step.` : "No run config changed.");
+  console.log(
+    triggers.length
+      ? `Cambió la configuración de ejecución (${triggers.join(", ")}); CLAUDE.md está al día.`
+      : "No cambió la configuración de ejecución.",
+  );
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

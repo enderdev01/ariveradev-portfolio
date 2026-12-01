@@ -18,6 +18,12 @@ test("flags plain generated-by lines", () => {
   assert.equal(findAttribution("Generated with Claude Code").length, 1);
 });
 
+test("flags the Spanish footer a translated PR body could carry", () => {
+  assert.equal(findAttribution("Generado con [Claude Code](https://claude.com/claude-code)").length, 1);
+  assert.equal(findAttribution("generado por una IA").length, 1);
+  assert.deepEqual(findAttribution("fix: quitar el scroll lateral generado por el hero"), []);
+});
+
 test("allows human co-authors and normal text about Claude", () => {
   assert.deepEqual(findAttribution("feat: x\n\nCo-authored-by: Ana Perez <ana@example.com>"), []);
   assert.deepEqual(findAttribution("ci: add the Claude issue worker\n\nThe claude label starts it."), []);

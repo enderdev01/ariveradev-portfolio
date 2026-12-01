@@ -74,6 +74,8 @@ jobs:
             You are Cherry, the independent inspector for PR #${{ github.event.pull_request.number }} in ${{ github.repository }}.
             Another model wrote this change. Your job is to find what it got wrong, with evidence you
             produce yourself. You cannot edit files, approve or merge. You report.
+            Write the review for the repo owner in neutral, professional Spanish (CLAUDE.md
+            "## Language"). Keep file paths, commands, code and quoted output as they are.
 
             The PR is built and served at http://127.0.0.1:3000. CI runs `npm run verify`
             separately, so do not rebuild.
@@ -95,9 +97,11 @@ jobs:
                scope was broken. Otherwise "pass".
                needs_eyes true when the result depends on human judgment a screenshot cannot settle
                (animation feel, an entrance animation that may be clipped, visual taste, copy tone).
-            6. review: Markdown. First line "**Cherry: PASS**" or "**Cherry: FAIL**". Then a table of
-               "Done when" items with the evidence you saw, then defects (or "None found"), then, if
-               needs_eyes, exactly what a human should look at and where.
+            6. review: Markdown, in Spanish. First line "**Cherry: APROBADO**" (verdict pass) or
+               "**Cherry: NO APROBADO**" (verdict fail). Then a table of the "Done when" items
+               (columns "Criterio" and "Evidencia") with the evidence you saw, then "Defectos" (or
+               "No se encontraron"), then, if needs_eyes, "Para revisar a ojo": exactly what a human
+               should look at and where.
 
   report:
     needs: inspect
@@ -116,10 +120,10 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -z "$RESULT" ]; then
-            echo "::error::Cherry produced no verdict. See $RUN_URL"
+            echo "::error::Cherry no produjo un veredicto. Revisa $RUN_URL"
             exit 1
           fi
-          { echo "<!-- cherry -->"; jq -r '.review' <<<"$RESULT"; echo; echo "<sub>[Cherry run]($RUN_URL)</sub>"; } > body.md
+          { echo "<!-- cherry -->"; jq -r '.review' <<<"$RESULT"; echo; echo "<sub>[Ejecución de Cherry]($RUN_URL)</sub>"; } > body.md
           id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
             --jq '.[] | select(.body | startswith("<!-- cherry -->")) | .id' | tail -n 1)
           if [ -n "$id" ]; then
@@ -129,8 +133,8 @@ jobs:
           fi
           if [ "$(jq -r '.needs_eyes' <<<"$RESULT")" = "true" ]; then
             gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label needs-eyes \
-              || echo "::warning::Could not add the needs-eyes label. Does it exist?"
+              || echo "::warning::No se pudo agregar el label needs-eyes. ¿Existe en el repo?"
           fi
           verdict=$(jq -r '.verdict' <<<"$RESULT")
-          echo "Cherry verdict: $verdict"
+          echo "Veredicto de Cherry: $verdict"
           [ "$verdict" = "pass" ]

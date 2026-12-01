@@ -7,7 +7,7 @@ Next.js 13 (pages router) site for onilabs.site. Page content lives in `src/data
 - Node 24, from `.nvmrc`: the same major as CI and Vercel. Run `nvm use` before verify; a pass on another major proves less.
 - First time on a machine: `npx playwright install chromium`.
 - Before a change, state its done criterion: a command plus its expected output, or a page plus what must be visible. Run verify once before opening the PR, not on every turn, and paste its last lines in the PR body.
-- Every PR also runs `PR hygiene`: no AI attribution in the body or commits (`node scripts/checks/attribution.mjs`), and this file's Verify or See it updated when scripts, lint/build config, workflows or `.claude/launch.json` change (`node scripts/checks/claude-md-drift.mjs`, or a PR body line `CLAUDE.md: no change needed, <reason>`).
+- Every PR also runs `PR hygiene`: no AI attribution in the body or commits (`node scripts/checks/attribution.mjs`), and this file's Verify or See it updated when scripts, lint/build config, workflows or `.claude/launch.json` change (`node scripts/checks/claude-md-drift.mjs`, or a PR body line `CLAUDE.md: sin cambios, <motivo>`; the older English `CLAUDE.md: no change needed, <reason>` still works).
 - PRs from `claude/*` branches also get `Cherry`, an independent Opus review against the issue's "Done when". A `needs-eyes` label means a human must look.
 - When the owner corrects a PR, add the test that would have caught the problem (or, if no test can, a one-line rule in this file) and name it in the PR.
 
@@ -15,6 +15,11 @@ Next.js 13 (pages router) site for onilabs.site. Page content lives in `src/data
 - `npm run dev`, then http://localhost:3000. Main pages: `/`, `/proyectos`, `/servicios`, `/rediseno-web`.
 - Every PR gets a Vercel preview link in its checks.
 - For layout changes, look at 375px wide as well as desktop. On a built and served site: `node scripts/checks/screenshot.mjs <path> --width 375 [--selector "<css>"] [--wait <ms>]` prints a PNG path and the sideways overflow.
+
+## Language
+- The owner reads in Spanish. Write in neutral, professional Spanish everything the owner reads: the PR title after its conventional prefix (`fix(rediseno-web): quitar el scroll lateral a 375px`), PR bodies, issue and review comments, the Cherry review, and any status or error message a workflow or check prints.
+- The work stays in English: code, identifiers, code comments, commit messages, branch names, and this file.
+- Keep what other tools read as it is: `Closes #N`, conventional prefixes, labels, file paths, commands and quoted output.
 
 ## Never
 - Never weaken, skip or delete a test or check to make verify pass. Fix the code, or stop and say why.
