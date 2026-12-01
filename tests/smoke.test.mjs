@@ -20,11 +20,6 @@ const PAGES = [
   "/rediseno-web",
 ];
 
-// Known bug, skipped by the overflow check only: the blurred circle in the
-// /rediseno-web hero (right-[-10%] w-[46rem]) makes the page scroll 8px sideways
-// at 375px. Fixing it means removing the path from this set.
-const KNOWN_OVERFLOW = new Set(["/rediseno-web"]);
-
 let server;
 let browser;
 
@@ -79,7 +74,7 @@ for (const path of PAGES) {
 
 test("mobile pages do not scroll sideways", async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
-  for (const path of PAGES.filter((p) => !KNOWN_OVERFLOW.has(p))) {
+  for (const path of PAGES) {
     await page.goto(BASE + path, { waitUntil: "load" });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

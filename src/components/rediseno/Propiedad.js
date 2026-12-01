@@ -29,7 +29,7 @@ export default function Propiedad() {
             cuando lo incluimos en el acuerdo: lo conversamos en la propuesta.
           </p>
 
-          <div className="rounded-2xl border border-border bg-surface p-2 shadow-[0_30px_60px_-40px_rgba(19,26,39,0.45)]">
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface p-2 shadow-[0_30px_60px_-40px_rgba(19,26,39,0.45)]">
             <div className="flex items-center justify-between px-5 pb-3 pt-4 text-sm font-semibold text-text-muted">
               <span>Qué es de quién</span>
               <span>Titular</span>
