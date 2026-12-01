@@ -39,7 +39,7 @@ jobs:
 
       - uses: actions/setup-node@v7.0.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
 
       # package-lock.json is gitignored in this repo, so npm ci is not available.
       - name: Install dependencies
@@ -54,11 +54,14 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # A strict tool list: acceptEdits denies any Bash command not listed.
           # mcp__* is disallowed so no MCP server (including claude.ai
-          # connectors on the subscription) is reachable.
+          # connectors on the subscription) is reachable. --settings turns off the
+          # commit and PR attribution footer (the action's `settings` input writes
+          # user settings, which --setting-sources project would ignore).
           claude_args: >-
             --model sonnet
             --max-turns 50
             --setting-sources project
+            --settings '{"attribution":{"commit":"","pr":""}}'
             --permission-mode acceptEdits
             --disallowedTools "mcp__*"
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run *),Bash(node --test *),Bash(git *),Bash(gh pr create *),Bash(gh pr view *),Bash(gh issue view *),Bash(gh issue comment *)"
@@ -94,6 +97,7 @@ jobs:
                - "Evidence": the command that checks the criterion and its real
                  output, plus the last lines of `npm run verify`
                - "Changes": one line per file changed
+               Nothing after "Changes": no AI attribution or "Generated with" footer.
 
             If you cannot finish (no done criterion, not approved, verify still
             fails after honest attempts, or the task needs a dependency, a secret

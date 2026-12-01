@@ -1,0 +1,136 @@
+# Cherry, the independent inspector. On every push to a claude/* PR, Opus (a
+# different model from the Sonnet builder) checks the PR against its issue's
+# "Done when" and "Out of scope", hunts for defects and looks at screenshots of
+# visual changes on a local build. It posts one review comment (updated on each
+# push), sets the "Cherry / verdict" check and adds `needs-eyes` when a human
+# must judge something. It can never edit, approve or merge.
+#
+# The inspect job gets only the read-only GITHUB_TOKEN and a read-only tool
+# list; the report job, which writes the comment and label, runs no model.
+name: Cherry
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: cherry-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  inspect:
+    if: startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    outputs:
+      result: ${{ steps.cherry.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version-file: .nvmrc
+
+      # package-lock.json is gitignored in this repo, so npm ci is not available.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium for screenshots
+        run: npx playwright install --with-deps chromium
+
+      # Build and serve in the runner: the Vercel preview may be protected.
+      - name: Build and serve the PR
+        run: |
+          npm run build
+          nohup node_modules/.bin/next start -p 3000 -H 127.0.0.1 > "$RUNNER_TEMP/next.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:3000 && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/next.log"; exit 1
+
+      - name: Inspect
+        id: cherry
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Read-only token instead of the Claude App token.
+          github_token: ${{ github.token }}
+          # The PR's author and pusher is the Claude GitHub App.
+          allowed_bots: claude
+          claude_args: >-
+            --model opus
+            --max-turns 30
+            --setting-sources project
+            --permission-mode dontAsk
+            --disallowedTools "mcp__*,Edit,Write,NotebookEdit"
+            --allowedTools "Read,Glob,Grep,Bash(gh pr view *),Bash(gh pr diff *),Bash(gh issue view *),Bash(git diff *),Bash(git log *),Bash(git show *),Bash(node scripts/checks/screenshot.mjs *),Bash(curl -s http://127.0.0.1:3000/*),Bash(npm run lint),Bash(npm run test:*)"
+            --json-schema '{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail"]},"needs_eyes":{"type":"boolean"},"review":{"type":"string"}},"required":["verdict","needs_eyes","review"],"additionalProperties":false}'
+          prompt: |
+            You are Cherry, the independent inspector for PR #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+            Another model wrote this change. Your job is to find what it got wrong, with evidence you
+            produce yourself. You cannot edit files, approve or merge. You report.
+
+            The PR is built and served at http://127.0.0.1:3000. CI runs `npm run verify`
+            separately, so do not rebuild.
+
+            1. Read the PR (`gh pr view ${{ github.event.pull_request.number }} --json title,body,files`)
+               and its diff (`gh pr diff ${{ github.event.pull_request.number }}`). Find the issue it
+               closes and read it with `gh issue view <n>`: list its "Done when" items and its
+               "Out of scope".
+            2. Check every "Done when" item yourself. Do not trust the PR's own evidence.
+            3. For any change that can show on screen (src/components, src/pages, styles, public),
+               look at it: `node scripts/checks/screenshot.mjs <path> --width 375` and `--width 1280`,
+               with `--selector "<css>"` to frame the changed section and `--wait <ms>` to let
+               entrance animations finish, then Read the PNG. The script also prints sideways overflow.
+            4. Hunt for defects: edits outside the issue's scope; tests or checks weakened, skipped or
+               deleted; tests that assert the implementation instead of the behavior; regressions on
+               other pages; clipped content or animations; accessibility; copy nobody asked to change;
+               AI attribution in the PR body.
+            5. verdict "fail" if a "Done when" item is not met, a test or check was weakened, or the
+               scope was broken. Otherwise "pass".
+               needs_eyes true when the result depends on human judgment a screenshot cannot settle
+               (animation feel, an entrance animation that may be clipped, visual taste, copy tone).
+            6. review: Markdown. First line "**Cherry: PASS**" or "**Cherry: FAIL**". Then a table of
+               "Done when" items with the evidence you saw, then defects (or "None found"), then, if
+               needs_eyes, exactly what a human should look at and where.
+
+  report:
+    needs: inspect
+    if: always() && needs.inspect.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - name: verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.inspect.outputs.result }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$RESULT" ]; then
+            echo "::error::Cherry produced no verdict. See $RUN_URL"
+            exit 1
+          fi
+          { echo "<!-- cherry -->"; jq -r '.review' <<<"$RESULT"; echo; echo "<sub>[Cherry run]($RUN_URL)</sub>"; } > body.md
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- cherry -->")) | .id' | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@body.md > /dev/null
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file body.md
+          fi
+          if [ "$(jq -r '.needs_eyes' <<<"$RESULT")" = "true" ]; then
+            gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label needs-eyes \
+              || echo "::warning::Could not add the needs-eyes label. Does it exist?"
+          fi
+          verdict=$(jq -r '.verdict' <<<"$RESULT")
+          echo "Cherry verdict: $verdict"
+          [ "$verdict" = "pass" ]

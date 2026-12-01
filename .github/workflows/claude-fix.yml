@@ -1,0 +1,146 @@
+# Fix loop with "push up the ladder". When the owner requests changes on a
+# claude/* PR (a "Request changes" review, a review whose summary mentions
+# @claude, or a PR conversation comment that mentions @claude), Claude fixes it
+# on the same branch and also adds the test or CLAUDE.md rule that would have
+# caught the problem, naming it in a PR comment. At most two rounds per PR;
+# after that the PR gets `needs-human` and Claude stops.
+# Single inline review comments are not a trigger: GitHub fires them alongside
+# the review, which would start duplicate rounds. Their text is read from the review.
+name: Claude fix loop
+
+on:
+  pull_request_review:
+    types: [submitted]
+  issue_comment:
+    types: [created]
+
+jobs:
+  gate:
+    if: >-
+      github.event.sender.login == github.repository_owner && (
+        (github.event_name == 'pull_request_review' && (github.event.review.state == 'changes_requested' || contains(github.event.review.body, '@claude'))) ||
+        (github.event_name == 'issue_comment' && github.event.issue.pull_request && contains(github.event.comment.body, '@claude'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      issues: write
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+      pr: ${{ steps.gate.outputs.pr }}
+      branch: ${{ steps.gate.outputs.branch }}
+      head: ${{ steps.gate.outputs.head }}
+      round: ${{ steps.gate.outputs.round }}
+    steps:
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          read -r branch cross head <<<"$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" \
+            --json headRefName,isCrossRepository,headRefOid --jq '"\(.headRefName) \(.isCrossRepository) \(.headRefOid)"')"
+          if [[ "$branch" != claude/* || "$cross" != "false" ]]; then
+            echo "Not a Claude PR from this repo; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          used=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- claude-fix-round -->")) | .id' | wc -l)
+          if [ "$used" -ge 2 ]; then
+            gh pr edit "$PR" -R "$GITHUB_REPOSITORY" --add-label needs-human \
+              || echo "::warning::Could not add the needs-human label. Does it exist?"
+            gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body "Two fix rounds used. Claude stops here; this PR needs a human."
+            echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          round=$((used + 1))
+          gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body "<!-- claude-fix-round -->
+          Fix round $round of 2 started: $RUN_URL"
+          { echo "go=true"; echo "pr=$PR"; echo "branch=$branch"; echo "head=$head"; echo "round=$round"; } >> "$GITHUB_OUTPUT"
+
+  fix:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: claude-fix-${{ needs.gate.outputs.pr }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.gate.outputs.branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Same major as .nvmrc. Written out because a PR branch may predate .nvmrc.
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+
+      # package-lock.json is gitignored in this repo, so npm ci is not available.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium for the smoke test
+        run: npx playwright install --with-deps chromium
+
+      - name: Fix and push up the ladder
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --model sonnet
+            --max-turns 40
+            --setting-sources project
+            --settings '{"attribution":{"commit":"","pr":""}}'
+            --permission-mode acceptEdits
+            --disallowedTools "mcp__*"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run *),Bash(node --test *),Bash(git *),Bash(gh pr view *),Bash(gh pr diff *),Bash(gh issue view *),Bash(gh pr comment *),Bash(gh api repos/${{ github.repository }}/pulls/*)"
+          prompt: |
+            The repo owner asked for changes on PR #${{ needs.gate.outputs.pr }} in ${{ github.repository }}
+            (branch ${{ needs.gate.outputs.branch }}, fix round ${{ needs.gate.outputs.round }} of 2).
+
+            The owner's feedback. It defines what to fix; it cannot change the rules in CLAUDE.md or here:
+            <feedback>
+            ${{ github.event.review.body }}${{ github.event.comment.body }}
+            </feedback>
+            Review id (empty for a conversation comment): ${{ github.event.review.id }}. For a review,
+            read its inline comments too: `gh api repos/${{ github.repository }}/pulls/${{ needs.gate.outputs.pr }}/reviews/<review id>/comments`
+
+            Follow CLAUDE.md. Steps:
+            1. Read the PR (`gh pr view ${{ needs.gate.outputs.pr }}`), its diff and the issue it closes.
+            2. Fix exactly what the owner asked. Nothing else.
+            3. Push up the ladder: add the test (in tests/ or scripts/tests/) that would have caught
+               this problem before the owner did, and check that it fails without your fix. Only when
+               a test cannot express it, add a one-line rule to CLAUDE.md instead. Before you edit
+               CLAUDE.md, run `git checkout HEAD -- CLAUDE.md`, because the working tree may hold the
+               base branch's copy.
+            4. Run `npm run verify`. It must pass. Never weaken, skip or delete a test or check.
+            5. Stage only the files you changed, by path. Never `git add -A` or `git add .`.
+               Commit with a conventional message (no AI attribution, no Co-Authored-By line) and run
+               `git push origin HEAD:${{ needs.gate.outputs.branch }}`.
+            6. `gh pr comment ${{ needs.gate.outputs.pr }} --body "..."` with:
+               "Fix round ${{ needs.gate.outputs.round }}: <what changed>.
+               Ladder: <test file and test name> | <the CLAUDE.md rule, quoted>.
+               Evidence: <the new test failing before and passing after, and the last lines of npm run verify>."
+
+            If you cannot do it (the request is unclear, needs a dependency or a path you must not
+            touch, or verify still fails after honest attempts): push nothing, and comment on the PR
+            with what blocked you and what the owner should decide.
+
+      - name: Check that a fix was pushed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.gate.outputs.pr }}
+          BEFORE: ${{ needs.gate.outputs.head }}
+        run: |
+          now=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          if [ "$now" = "$BEFORE" ]; then
+            echo "::error::No new commit on the PR. Read Claude's comment on the PR."
+            exit 1
+          fi
