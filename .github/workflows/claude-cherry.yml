@@ -62,6 +62,11 @@ jobs:
           github_token: ${{ github.token }}
           # The PR's author and pusher is the Claude GitHub App.
           allowed_bots: claude
+          # The App has no write-access role, so the action's untrusted-PR guard
+          # denied screenshot.mjs and curl. Turning it off adds no risk here: the
+          # job only runs on same-repo claude/* branches, and the "Build and serve"
+          # step above already runs the PR's code.
+          restrict_untrusted_prs: "false"
           claude_args: >-
             --model opus
             --max-turns 30
