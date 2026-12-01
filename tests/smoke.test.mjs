@@ -20,6 +20,8 @@ const PAGES = [
   "/rediseno-web",
 ];
 
+const NOT_FOUND_PATH = "/this-page-does-not-exist";
+
 let server;
 let browser;
 
@@ -74,7 +76,7 @@ for (const path of PAGES) {
 
 test("mobile pages do not scroll sideways", async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
-  for (const path of PAGES) {
+  for (const path of [...PAGES, NOT_FOUND_PATH]) {
     await page.goto(BASE + path, { waitUntil: "load" });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -91,6 +93,22 @@ test("sitemap.xml lists the site", async () => {
 });
 
 test("unknown route returns 404", async () => {
-  const res = await fetch(`${BASE}/this-page-does-not-exist`);
+  const res = await fetch(`${BASE}${NOT_FOUND_PATH}`);
   assert.equal(res.status, 404);
+});
+
+test("404 page is in Spanish with a link home", async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(10_000);
+  const res = await page.goto(BASE + NOT_FOUND_PATH, { waitUntil: "load" });
+  assert.equal(res.status(), 404);
+  assert.equal(
+    (await page.locator("main h1").first().textContent())?.trim(),
+    "Página no encontrada",
+  );
+  const link = page.locator("main a", { hasText: "Volver al inicio" });
+  assert.equal(await link.getAttribute("href"), "/");
+  assert.ok(await page.locator("nav").first().isVisible(), "404 has the site header");
+  assert.ok(await page.locator("footer").first().isVisible(), "404 has the site footer");
+  await page.close();
 });
