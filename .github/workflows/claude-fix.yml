@@ -93,6 +93,11 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # These PRs are opened by the Claude GitHub App, which has no write-access
+          # role, so the action's untrusted-PR guard denied npm run build and the
+          # tests. Turning it off adds no risk here: the gate job only lets the
+          # repo owner start a round, on a same-repo claude/* branch.
+          restrict_untrusted_prs: "false"
           claude_args: >-
             --model sonnet
             --max-turns 40
