@@ -1,0 +1,62 @@
+# Merges a Claude PR on its own once every check on its head commit is green
+# and nobody must look at it (no `needs-eyes` or `needs-human` label), then
+# comments which tests and checks passed. It runs each time CI or Cherry
+# finishes on a PR; whichever finishes last decides. The rules live in
+# scripts/checks/merge-gate.mjs, with tests next to it.
+#
+# workflow_run runs main's code with main's workflow, never the PR's, so the
+# write token never touches PR code. A merge by GITHUB_TOKEN does not start
+# workflows on main (CI already passed on the PR); Vercel still deploys.
+name: Claude auto-merge
+
+on:
+  workflow_run:
+    workflows: [CI, Cherry]
+    types: [completed]
+
+concurrency:
+  group: claude-automerge-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'claude/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      checks: read
+      statuses: read
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Merge when green
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then echo "No hay un PR abierto desde $BRANCH; se omite."; exit 0; fi
+          gh pr view "$pr" -R "$GITHUB_REPOSITORY" \
+            --json number,url,state,isDraft,headRefName,headRefOid,isCrossRepository,labels,statusCheckRollup > pr.json
+          # The verify job log gives the test counts for the report.
+          job=$(jq -r '[.statusCheckRollup[] | select(.name == "verify") | .detailsUrl][-1] // empty' pr.json | grep -oE '[0-9]+$' || true)
+          if [ -n "$job" ]; then gh run view --job "$job" -R "$GITHUB_REPOSITORY" --log > verify.log || true; fi
+          if node scripts/checks/merge-gate.mjs pr.json verify.log > report.md; then
+            gh pr merge "$pr" -R "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA"
+            gh pr comment "$pr" -R "$GITHUB_REPOSITORY" --body-file report.md
+          else
+            cat report.md
+          fi

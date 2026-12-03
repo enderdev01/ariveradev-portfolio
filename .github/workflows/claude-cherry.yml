@@ -139,6 +139,9 @@ jobs:
           if [ "$(jq -r '.needs_eyes' <<<"$RESULT")" = "true" ]; then
             gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label needs-eyes \
               || echo "::warning::No se pudo agregar el label needs-eyes. ¿Existe en el repo?"
+          else
+            # A later round can settle what an earlier one flagged; a stale label would hold the auto-merge.
+            gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --remove-label needs-eyes > /dev/null 2>&1 || true
           fi
           verdict=$(jq -r '.verdict' <<<"$RESULT")
           echo "Veredicto de Cherry: $verdict"
