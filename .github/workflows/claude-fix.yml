@@ -141,6 +141,25 @@ jobs:
             touch, or verify still fails after honest attempts): push nothing, and comment on the PR,
             in Spanish, with what blocked you and what the owner should decide.
 
+      # Usage for skuizops-admin. The job log hides token counts and skills, so
+      # copy only those numbers out of the execution file; the transcript stays
+      # on the runner.
+      - name: Usage summary
+        if: always()
+        run: |
+          f="$RUNNER_TEMP/claude-execution-output.json"
+          [ -f "$f" ] || exit 0
+          jq '{result: (map(select(.type == "result")) | last | {subtype, is_error, duration_ms, num_turns, total_cost_usd, permission_denials_count: ((.permission_denials // []) | length), modelUsage}), skills: [.[] | select(.type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "Skill") | (.input.skill // .input.command) | strings]}' "$f" > "$RUNNER_TEMP/claude-usage.json"
+
+      - name: Upload usage
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: claude-usage
+          path: ${{ runner.temp }}/claude-usage.json
+          if-no-files-found: ignore
+          retention-days: 90
+
       - name: Check that a fix was pushed
         env:
           GH_TOKEN: ${{ github.token }}
