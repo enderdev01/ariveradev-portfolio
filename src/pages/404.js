@@ -23,7 +23,7 @@ export default function NotFoundPage() {
             </p>
             <Link
               href="/"
-              className="mt-8 inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-white"
+              className="mt-8 inline-block rounded-md bg-primary px-6 py-3 font-semibold text-white transition-colors duration-hover-in ease-hover hover:bg-primary-dark focus-visible:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Volver al inicio
             </Link>

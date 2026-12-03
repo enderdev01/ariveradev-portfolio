@@ -112,3 +112,55 @@ test("404 page is in Spanish with a link home", async () => {
   assert.ok(await page.locator("footer").first().isVisible(), "404 has the site footer");
   await page.close();
 });
+
+// Parses "rgb(r, g, b)" or "rgba(r, g, b, a)" (also "rgb(r g b / a)") into [r, g, b].
+function rgb(css) {
+  return css.match(/[\d.]+/g).slice(0, 3).map(Number);
+}
+
+function luminance(channels) {
+  const [R, G, B] = channels.map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+}
+
+function contrast(a, b) {
+  const [hi, lo] = [luminance(rgb(a)), luminance(rgb(b))].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+test("404 home button has AA contrast, a hover state and a focus ring", async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(10_000);
+  await page.goto(BASE + NOT_FOUND_PATH, { waitUntil: "load" });
+  const link = page.locator("main a", { hasText: "Volver al inicio" });
+  const style = () =>
+    link.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { color: s.color, bg: s.backgroundColor, shadow: s.boxShadow, outline: s.outlineStyle };
+    });
+
+  const rest = await style();
+  const ratio = contrast(rest.color, rest.bg);
+  assert.ok(ratio >= 4.5, `button contrast is ${ratio.toFixed(2)}:1, needs at least 4.5:1`);
+
+  await link.hover();
+  await page.waitForTimeout(400); // let the colour transition finish
+  const hover = await style();
+  assert.notEqual(hover.bg, rest.bg, "hover changes the button background");
+  assert.ok(contrast(hover.color, hover.bg) >= 4.5, "hover state keeps 4.5:1 contrast");
+
+  await page.mouse.move(0, 0);
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab"); // keyboard focus so :focus-visible applies
+    if (await link.evaluate((el) => el === document.activeElement)) break;
+  }
+  const focus = await style();
+  assert.ok(
+    (focus.shadow !== "none" && focus.shadow !== rest.shadow) || focus.outline !== "none",
+    "keyboard focus shows a visible ring",
+  );
+  await page.close();
+});
