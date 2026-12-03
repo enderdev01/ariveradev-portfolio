@@ -32,6 +32,7 @@ jobs:
       statuses: read
       contents: write
       pull-requests: write
+      issues: write
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -50,13 +51,17 @@ jobs:
           pr=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           if [ -z "$pr" ]; then echo "No hay un PR abierto desde $BRANCH; se omite."; exit 0; fi
           gh pr view "$pr" -R "$GITHUB_REPOSITORY" \
-            --json number,url,state,isDraft,headRefName,headRefOid,isCrossRepository,labels,statusCheckRollup > pr.json
+            --json number,url,state,isDraft,headRefName,headRefOid,isCrossRepository,labels,statusCheckRollup,closingIssuesReferences > pr.json
           # The verify job log gives the test counts for the report.
           job=$(jq -r '[.statusCheckRollup[] | select(.name == "verify") | .detailsUrl][-1] // empty' pr.json | grep -oE '[0-9]+$' || true)
           if [ -n "$job" ]; then gh run view --job "$job" -R "$GITHUB_REPOSITORY" --log > verify.log || true; fi
           if node scripts/checks/merge-gate.mjs pr.json verify.log > report.md; then
             gh pr merge "$pr" -R "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA"
             gh pr comment "$pr" -R "$GITHUB_REPOSITORY" --body-file report.md
+            # GitHub does not run "Closes #N" for a merge made with GITHUB_TOKEN.
+            for n in $(jq -r --arg r "$GITHUB_REPOSITORY" '.closingIssuesReferences[] | select("\(.repository.owner.login)/\(.repository.name)" == $r) | .number' pr.json); do
+              gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "Resuelto en #$pr, mergeado automáticamente." || true
+            done
           else
             cat report.md
           fi
