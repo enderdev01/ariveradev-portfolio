@@ -157,6 +157,10 @@ test("404 home button has AA contrast, a hover state and a focus ring", async ()
     await page.keyboard.press("Tab"); // keyboard focus so :focus-visible applies
     if (await link.evaluate((el) => el === document.activeElement)) break;
   }
+  assert.ok(
+    await link.evaluate((el) => el === document.activeElement),
+    "the 'Volver al inicio' link never received keyboard focus after 40 Tab presses",
+  );
   const focus = await style();
   assert.ok(
     (focus.shadow !== "none" && focus.shadow !== rest.shadow) || focus.outline !== "none",
