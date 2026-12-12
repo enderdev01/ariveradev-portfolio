@@ -27,7 +27,7 @@ OniLabs is a web development studio in Lima (founded January 2026). For SMBs it 
 
 ## Evidence on Hand
 - Portfolio projects in src/data (Mis Servicios, DepaLens, etc.).
-- Hakui Medical (hakui-medical.vercel.app): a demo of a fictional clinic. Always labeled as a demo, never as a client.
+- Hakui Medical (hakui-medical.onilabs-dev.workers.dev): a demo of a fictional clinic. Always labeled as a demo, never as a client.
 - No public reviews, testimonials or client case studies yet. Do not fabricate any.
 
 ## Product Principles
