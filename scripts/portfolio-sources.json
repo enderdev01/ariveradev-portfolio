@@ -5,8 +5,8 @@
       "id": "hakui-medical",
       "projectId": 19,
       "clientApproved": true,
-      "productionUrl": "https://hakui-medical.vercel.app",
-      "expectedOrigin": "https://hakui-medical.vercel.app",
+      "productionUrl": "https://hakui-medical.onilabs-dev.workers.dev",
+      "expectedOrigin": "https://hakui-medical.onilabs-dev.workers.dev",
       "github": { "owner": "enderdev01", "repo": "hakui-medical" },
       "stack": ["Astro", "React", "Sass", "Vitest"],
       "thumbnail": {
