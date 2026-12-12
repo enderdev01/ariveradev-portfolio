@@ -5,7 +5,7 @@
       "id": 19,
       "card": {
         "nombre": "Hakui Medical",
-        "url": "https://hakui-medical.vercel.app",
+        "url": "https://hakui-medical.onilabs-dev.workers.dev",
         "imagen": "/portfolio/hakui-medical.png",
         "stack": [
           "Astro",

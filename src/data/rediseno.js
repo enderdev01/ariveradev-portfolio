@@ -17,7 +17,7 @@ export const WHATSAPP_MESSAGES = {
 
 export const whatsappUrl = (intent = "general") =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGES[intent])}`;
-export const DEMO_URL = "https://hakui-medical.vercel.app/";
+export const DEMO_URL = "https://hakui-medical.onilabs-dev.workers.dev/";
 
 export const caminos = [
   {
