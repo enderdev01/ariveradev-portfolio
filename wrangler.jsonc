@@ -1,0 +1,20 @@
+{
+  "name": "onilabs-web",
+  "main": "./src/worker.js",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [{ "pattern": "www.onilabs.site", "custom_domain": true }],
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/sitemap.xml"]
+  },
+  // Contact form. Free because the address is a verified destination in the account.
+  "send_email": [{ "name": "EMAIL", "destination_address": "contacto.onilabs@gmail.com" }],
+  "previews": {
+    "send_email": [{ "name": "EMAIL", "destination_address": "contacto.onilabs@gmail.com" }]
+  }
+}

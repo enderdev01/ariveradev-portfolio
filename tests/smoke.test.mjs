@@ -1,4 +1,4 @@
-// Smoke test for the built site: starts `next start` on the production build,
+// Smoke test for the built site: serves the production build with `wrangler dev`,
 // opens each main page in Chromium and fails on a bad status, a missing h1,
 // an uncaught page error, a console error or horizontal overflow on mobile.
 // Run after `npm run build` (npm run verify does both).
@@ -6,6 +6,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
+import { escapeHtml } from "../src/server/contacto.js";
 
 const PORT = Number(process.env.SMOKE_PORT || 3123);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -28,7 +29,7 @@ let browser;
 async function waitForServer(timeoutMs = 30_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
-    if (server.exitCode !== null) throw new Error(`next start exited with ${server.exitCode}`);
+    if (server.exitCode !== null) throw new Error(`wrangler dev exited with ${server.exitCode}`);
     try {
       const res = await fetch(BASE);
       if (res.ok) return;
@@ -37,11 +38,11 @@ async function waitForServer(timeoutMs = 30_000) {
     }
     await new Promise((r) => setTimeout(r, 250));
   }
-  throw new Error(`next start did not answer on ${BASE} within ${timeoutMs} ms`);
+  throw new Error(`wrangler dev did not answer on ${BASE} within ${timeoutMs} ms`);
 }
 
 before(async () => {
-  server = spawn("node_modules/.bin/next", ["start", "-p", String(PORT), "-H", "127.0.0.1"], {
+  server = spawn("node_modules/.bin/wrangler", ["dev", "--port", String(PORT), "--ip", "127.0.0.1"], {
     stdio: ["ignore", "ignore", "inherit"],
   });
   await waitForServer();
@@ -90,6 +91,37 @@ test("sitemap.xml lists the site", async () => {
   const res = await fetch(`${BASE}/sitemap.xml`);
   assert.equal(res.status, 200);
   assert.match(await res.text(), /<urlset/);
+});
+
+test("contact form rejects wrong methods and missing fields", async () => {
+  assert.equal((await fetch(`${BASE}/api/contacto`)).status, 405);
+  for (const body of ["{}", "null", "not json"]) {
+    const res = await fetch(`${BASE}/api/contacto`, { method: "POST", body });
+    assert.equal(res.status, 400, `body ${body}`);
+  }
+});
+
+// wrangler dev simulates the email binding: nothing is delivered.
+test("contact form accepts a complete message", async () => {
+  const res = await fetch(`${BASE}/api/contacto`, {
+    method: "POST",
+    body: JSON.stringify({ nombre: "Ana", correo: "ana@example.com", mensaje: "Hola" }),
+  });
+  assert.equal(res.status, 200);
+});
+
+test("contact form escapes HTML in the email", () => {
+  assert.equal(escapeHtml(`<a href="x">&'`), "&#60;a href=&#34;x&#34;&#62;&#38;&#39;");
+});
+
+test("Gardencode demo loads its own files", async () => {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  page.on("response", (res) => res.status() >= 400 && errors.push(`${res.status()} ${res.url()}`));
+  await page.goto(`${BASE}/lab/gardencode/index.html?flor=rosa`, { waitUntil: "networkidle" });
+  assert.deepEqual(errors, []);
+  await page.close();
 });
 
 test("unknown route returns 404", async () => {
