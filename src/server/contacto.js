@@ -1,27 +1,33 @@
 import nodemailer from "nodemailer";
 
-export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ message: "Método no permitido" });
+export const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+export async function handleContact(request, env) {
+  if (request.method !== "POST") {
+    return Response.json({ message: "Método no permitido" }, { status: 405 });
   }
 
-  const { nombre, empresa, correo, estado, tipo, mensaje } = req.body;
+  const body = await request.json().catch(() => null);
+  const { nombre, empresa, correo, estado, tipo, mensaje } = Object.fromEntries(
+    Object.entries(body ?? {}).map(([key, value]) => [key, escapeHtml(value)])
+  );
 
   if (!nombre || !correo || !mensaje) {
-    return res.status(400).json({ message: "Faltan campos obligatorios" });
+    return Response.json({ message: "Faltan campos obligatorios" }, { status: 400 });
   }
 
   try {
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
+        user: env.EMAIL_USER,
+        pass: env.EMAIL_PASS,
       },
     });
 
     await transporter.sendMail({
-      from: `"Formulario Web" <${process.env.EMAIL_USER}>`,
+      from: `"Formulario Web" <${env.EMAIL_USER}>`,
       to: "contacto.onilabs@gmail.com",
       subject: "📩 NUEVO MENSAJE DESDE LA WEB 📩",
       html: `
@@ -129,9 +135,9 @@ export default async function handler(req, res) {
       `,
     });
 
-    return res.status(200).json({ message: "Correo enviado" });
+    return Response.json({ message: "Correo enviado" }, { status: 200 });
   } catch (error) {
     console.error(error);
-    return res.status(500).json({ message: "Error al enviar correo" });
+    return Response.json({ message: "Error al enviar correo" }, { status: 500 });
   }
 }

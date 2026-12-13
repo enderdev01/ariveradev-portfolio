@@ -1,0 +1,14 @@
+{
+  "name": "onilabs-web",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/sitemap.xml"]
+  },
+  "previews": {}
+}

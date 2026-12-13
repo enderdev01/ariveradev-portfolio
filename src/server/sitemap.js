@@ -3,7 +3,7 @@ import { serviciosSeo } from "../data/servicios-seo";
 import { SITE_URL } from "../lib/site";
 
 // Generated on request so new routes never need a manual sitemap edit.
-const buildSitemap = () => {
+export const buildSitemap = () => {
   const today = new Date().toISOString().split("T")[0];
 
   const urls = [
@@ -37,18 +37,3 @@ ${urls
   .join("\n")}
 </urlset>`;
 };
-
-export default function Sitemap() {
-  return null;
-}
-
-export function getServerSideProps({ res }) {
-  res.setHeader("Content-Type", "text/xml");
-  res.setHeader(
-    "Cache-Control",
-    "public, s-maxage=3600, stale-while-revalidate=86400"
-  );
-  res.write(buildSitemap());
-  res.end();
-  return { props: {} };
-}

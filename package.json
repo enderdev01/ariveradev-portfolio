@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && next export && node scripts/build-images.mjs",
+    "start": "wrangler dev",
     "lint": "next lint",
     "sync:portfolio": "node scripts/sync-portfolio.mjs",
     "test:portfolio": "node --test scripts/tests/*.test.mjs",
@@ -27,6 +27,8 @@
     "autoprefixer": "^10.4.13",
     "playwright": "^1.63.0",
     "postcss": "^8.4.21",
-    "tailwindcss": "^3.2.7"
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.2.7",
+    "wrangler": "^4.173.1"
   }
 }

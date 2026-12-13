@@ -11,31 +11,32 @@
   <img src="https://img.shields.io/badge/Next.js_13-000000?style=flat&logo=next.js&logoColor=white" alt="Next.js">
   <img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" alt="React">
   <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind">
-  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=flat&logo=vercel" alt="Vercel">
+  <img src="https://img.shields.io/badge/Deploy-Cloudflare_Workers-F38020?style=flat&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers">
 </p>
 
 ---
 
 ## Qué hace
 
-Sitio portfolio del equipo **ONILABS**. Presenta los servicios, el proceso de trabajo, el equipo y los proyectos destacados, y permite que un cliente se ponga en contacto mediante un **formulario que envía correo** por detrás (API route con Nodemailer).
+Sitio portfolio del equipo **ONILABS**. Presenta los servicios, el proceso de trabajo, el equipo y los proyectos destacados, y permite que un cliente se ponga en contacto mediante un **formulario que envía correo** por detrás (Worker de Cloudflare con Nodemailer).
 
 ## Funcionalidades
 
 - Páginas: `Inicio` y `Proyectos`.
 - Secciones: Hero, Servicios, Proyectos destacados, Proceso, Equipo y Contacto.
 - Modal promocional.
-- Formulario de contacto que envía correo vía **Nodemailer** (serverless).
+- Formulario de contacto que envía correo vía **Nodemailer** (Cloudflare Worker).
 - Datos de proyectos centralizados en `src/data/onilabs.js`.
 
 ## Uso local
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # páginas, http://localhost:3000
+npm run build && npm start   # sitio completo con el Worker, http://localhost:8787
 ```
 
-> El formulario de contacto necesita variables de entorno para Nodemailer:
+> El sitio se exporta a archivos estáticos (`out/`) y `src/worker.js` atiende el formulario y el sitemap. El formulario necesita `EMAIL_USER` y `EMAIL_PASS`: en local van en `.dev.vars`; en producción, como *Secret* en el Worker `onilabs-web`. `NEXT_PUBLIC_SITE_URL` es opcional y se lee al compilar.
 >
 > | Variable | Uso |
 > |----------|-----|
@@ -126,6 +127,7 @@ npm run test:portfolio   # suite offline de discovery + integración (node --tes
 | UI | React 18 |
 | Estilos | Tailwind CSS |
 | Email | Nodemailer |
+| Despliegue | Cloudflare Workers |
 
 ---
 
