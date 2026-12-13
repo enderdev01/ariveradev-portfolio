@@ -1,6 +1,9 @@
 {
   "name": "onilabs-web",
   "main": "./src/worker.js",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [{ "pattern": "www.onilabs.site", "custom_domain": true }],
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
