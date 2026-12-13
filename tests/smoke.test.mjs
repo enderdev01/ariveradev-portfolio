@@ -101,6 +101,15 @@ test("contact form rejects wrong methods and missing fields", async () => {
   }
 });
 
+// wrangler dev simulates the email binding: nothing is delivered.
+test("contact form accepts a complete message", async () => {
+  const res = await fetch(`${BASE}/api/contacto`, {
+    method: "POST",
+    body: JSON.stringify({ nombre: "Ana", correo: "ana@example.com", mensaje: "Hola" }),
+  });
+  assert.equal(res.status, 200);
+});
+
 test("contact form escapes HTML in the email", () => {
   assert.equal(escapeHtml(`<a href="x">&'`), "&#60;a href=&#34;x&#34;&#62;&#38;&#39;");
 });

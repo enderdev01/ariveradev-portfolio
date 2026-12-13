@@ -1,5 +1,3 @@
-import nodemailer from "nodemailer";
-
 export const escapeHtml = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -18,18 +16,11 @@ export async function handleContact(request, env) {
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: env.EMAIL_USER,
-        pass: env.EMAIL_PASS,
-      },
-    });
-
-    await transporter.sendMail({
-      from: `"Formulario Web" <${env.EMAIL_USER}>`,
+    await env.EMAIL.send({
+      from: { name: "Formulario Web", email: "formulario@onilabs.site" },
       to: "contacto.onilabs@gmail.com",
       subject: "📩 NUEVO MENSAJE DESDE LA WEB 📩",
+      text: Object.entries(body).map(([key, value]) => `${key}: ${value}`).join("\n"),
       html: `
         <div style="
           font-family: Arial, Helvetica, sans-serif;

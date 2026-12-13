@@ -18,14 +18,14 @@
 
 ## Qué hace
 
-Sitio portfolio del equipo **ONILABS**. Presenta los servicios, el proceso de trabajo, el equipo y los proyectos destacados, y permite que un cliente se ponga en contacto mediante un **formulario que envía correo** por detrás (Worker de Cloudflare con Nodemailer).
+Sitio portfolio del equipo **ONILABS**. Presenta los servicios, el proceso de trabajo, el equipo y los proyectos destacados, y permite que un cliente se ponga en contacto mediante un **formulario que envía correo** por detrás (Worker de Cloudflare con Cloudflare Email Service).
 
 ## Funcionalidades
 
 - Páginas: `Inicio` y `Proyectos`.
 - Secciones: Hero, Servicios, Proyectos destacados, Proceso, Equipo y Contacto.
 - Modal promocional.
-- Formulario de contacto que envía correo vía **Nodemailer** (Cloudflare Worker).
+- Formulario de contacto que envía correo vía **Cloudflare Email Service**.
 - Datos de proyectos centralizados en `src/data/onilabs.js`.
 
 ## Uso local
@@ -36,13 +36,7 @@ npm run dev      # páginas, http://localhost:3000
 npm run build && npm start   # sitio completo con el Worker, http://localhost:8787
 ```
 
-> El sitio se exporta a archivos estáticos (`out/`) y `src/worker.js` atiende el formulario y el sitemap. El formulario necesita `EMAIL_USER` y `EMAIL_PASS`: en local van en `.dev.vars`; en producción, como *Secret* en el Worker `onilabs-web`. `NEXT_PUBLIC_SITE_URL` es opcional y se lee al compilar.
->
-> | Variable | Uso |
-> |----------|-----|
-> | `EMAIL_USER` | Cuenta que envía el correo |
-> | `EMAIL_PASS` | Contraseña / app password |
-> | `NEXT_PUBLIC_SITE_URL` | URL pública del sitio |
+> El sitio se exporta a archivos estáticos (`out/`) y `src/worker.js` atiende el formulario y el sitemap. El correo sale por el binding `EMAIL` de `wrangler.jsonc`, sin claves; en local se simula y no se envía nada. `NEXT_PUBLIC_SITE_URL` (URL pública del sitio) es opcional y se lee al compilar.
 
 ## Sincronización automática del portfolio
 
@@ -126,7 +120,7 @@ npm run test:portfolio   # suite offline de discovery + integración (node --tes
 | Framework | Next.js 13 (Pages Router) |
 | UI | React 18 |
 | Estilos | Tailwind CSS |
-| Email | Nodemailer |
+| Email | Cloudflare Email Service |
 | Despliegue | Cloudflare Workers |
 
 ---

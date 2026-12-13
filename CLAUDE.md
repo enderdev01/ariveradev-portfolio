@@ -14,7 +14,7 @@ Next.js 13 (pages router) site for onilabs.site. Page content lives in `src/data
 
 ## See it
 - `npm run dev`, then http://localhost:3000. Main pages: `/`, `/proyectos`, `/servicios`, `/rediseno-web`.
-- The contact form and `/sitemap.xml` live in the Worker (`src/worker.js`), not in Next: `npm run build && npm start` serves the whole site at http://localhost:8787. Sending mail there needs `EMAIL_USER` and `EMAIL_PASS` in `.dev.vars`.
+- The contact form and `/sitemap.xml` live in the Worker (`src/worker.js`), not in Next: `npm run build && npm start` serves the whole site at http://localhost:8787. Mail goes through the `EMAIL` binding (Cloudflare Email Service); locally it is simulated and nothing is delivered.
 - Cloudflare Workers Builds comments a preview link on every PR.
 - For layout changes, look at 375px wide as well as desktop. On a built and served site: `node scripts/checks/screenshot.mjs <path> --width 375 [--selector "<css>"] [--wait <ms>]` prints a PNG path and the sideways overflow.
 
